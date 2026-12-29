@@ -17,3 +17,5 @@ ChatGPT prepared MANUSCRIPT.md, formalized the shifted integral, series and cond
 ChatGPT implemented the explicit point-count series, the kernel regularity and tail proofs, the rational interval implication, and the Python comparison against PARI/GP. These checks are part of the AI-assisted work. Independent human review remains outstanding.
 
 ChatGPT developed the numerical reduction, generated and tested the tables, proved the shared rate bound, and prepared the illustrated review essay and video with synthetic narration and captions. Independent mathematical and editorial review is pending.
+
+ChatGPT formalized the parity descent from the four given rows and the hypothesis on multiplication by two. The new film includes a worked row calculation. The public bio is separate from project attribution.

@@ -32,3 +32,5 @@ if len(names) != 23 or not {"boxes_from_endpoints", "fourth_from_endpoints"} <= 
     raise ValueError("Missing interval results")
 print("23 interval audit entries passed. EndpointChecks remain hypotheses.")
 PY
+lean -DwarningAsError=true Parity.lean | tee "$out/parity-audit.txt"
+diff -u parity-axioms.txt "$out/parity-audit.txt"

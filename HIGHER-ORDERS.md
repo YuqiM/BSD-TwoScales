@@ -249,3 +249,19 @@ square roots of the discriminant in y, and for p = 2 it enumerates all
 four pairs. It compares the first 1,300 and 9,000 coefficients respectively
 with PARI/GP. It does not supply a formal proof of the conductor formulas
 or the equality of the split series with the continued Euler product.
+
+### Which part of the four-point test is formal?
+
+[Parity.lean](Parity.lean) accepts four additive maps into the integers
+modulo two whose images on the four points are the recorded rows. Applying
+them to any relation shows all four coefficients are even. If multiplication
+by two has trivial kernel, halving the coefficients gives another relation.
+The Lean proof descends on the sum of their absolute values. The result also
+rules out nonzero combinations that are torsion, by multiplying by a positive
+annihilator. This last observation is a paper deduction.
+
+The four maps arise mathematically from reduction, multiplication by half the
+finite group order, and identifying the unique subgroup of order two with
+the integers modulo two. Their construction for this particular curve,
+the PARI/GP output, and the good-reduction argument at 3 remain external.
+This proof does not infer central vanishing from the parity matrix.

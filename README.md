@@ -11,6 +11,7 @@ Order of vanishing of an analytic function can be interpreted as a two-scale mea
 - [Start here • When doubling looks like sixteen](MANUSCRIPT.md)
 - [Detailed derivations](EXPOSITION.md)
 - [Lean theorems](TwoScales.lean)
+- [Four-point independence by parity descent](Parity.lean) and [dependency audit](parity-axioms.txt)
 - [Axiom audit](axioms.txt)
 - [Simulation](examples.py) and [recorded output](examples.txt)
 - [Research tasks](ROADMAP.md)
@@ -29,7 +30,7 @@ python examples.py
 python term_check.py
 ```
 
-The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The audit checks 73 base results, 23 interval entries, four integer point-count results and one precise rate bound. The build regenerates the integer lists and rate witnesses in a temporary directory. See [the numerical proof](CERTIFICATION.md) for the remaining term hypotheses and the distinction between kernel and Arb checks.
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The audit checks 73 base results, 23 interval entries, four integer point-count results, one precise rate bound and three parity results. The build regenerates the integer lists and rate witnesses in a temporary directory. See [the numerical proof](CERTIFICATION.md) for the remaining term hypotheses and the distinction between kernel and Arb checks.
 
 ## Publication status
 
