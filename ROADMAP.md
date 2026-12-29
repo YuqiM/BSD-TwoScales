@@ -29,4 +29,8 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 - [x] Compute ball enclosures including tail and rounding errors for three example curves.
 - [x] Use central modular symbols, parity and a disk bound to separate orders 0, 1 and 2 without supplying reference ranks.
 - [x] Prove the general Schwarz exclusion step, multiscale consistency and fixed-step spacing criterion.
-- [ ] Extend the discussion to inconclusive cases of higher order. Separate external computations from formal theorems throughout.
+- [x] Extend the discussion to inconclusive cases of higher order. Separate external computations from formal theorems throughout.
+- [x] Check independent points by reduction and identify where RankBound enters.
+- [x] Cross-check degree four without assuming central vanishing.
+- [ ] Formalize Cauchy remainder bounds and connect them to the interval lemmas.
+- [ ] Review the external rank theorem and its hypotheses against the explicit curve models.

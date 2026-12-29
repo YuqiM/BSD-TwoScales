@@ -20,3 +20,10 @@ The official pilot requires content review and committee selection for an exposi
 - [PARI modular symbols](https://pari.math.u-bordeaux.fr/dochtml/html/Modular_symbols.html), especially msfromell and mseval. The path orientation only affects the sign here.
 - [Python-FLINT Arb documentation](https://python-flint.readthedocs.io/en/stable/arb.html), including gamma_upper and interval comparisons.
 - [Mathlib Schwarz lemma](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Schwarz.lean).
+
+## Higher-order case studies
+
+- [5077.a1](https://www.lmfdb.org/EllipticCurve/Q/5077/a/1) and [234446.a1](https://www.lmfdb.org/EllipticCurve/Q/234446/a/1). The examples use known curves. The scripts do not take tabulated ranks as inputs.
+- [External weak BSD verification](https://math.mit.edu/~drew/openai-bsd/index.html). See HW.RankBound for the direction used, and distinguish it from the full leading-term formula.
+- Gross and Zagier, *Heegner points and derivatives of L-series* (1986), and Kolyvagin, *Euler systems* (1990), for the classical low-order background.
+- [Bober on analytic rank bounds](https://mathweb.ucsd.edu/~kedlaya/ants10/bober/paper.pdf) uses explicit formula techniques under hypotheses. Our educational focus is the distinction between a finite interval and an exact zero. No originality or performance comparison is claimed.

@@ -2,7 +2,7 @@
 
 Private working research for a possible Justin Sun Prize exposition entry (JSP-000003).
 
-Order of vanishing of an analytic function can be interpreted as a two-scale measurement problem. Our Lean development establishes the limit of the doubling ratio, a sharp deterministic error threshold of 3 − 2√2, and conditional finite-step and extrapolation guarantees. Three elliptic curves illustrate the idea numerically.
+Order of vanishing of an analytic function can be interpreted as a two-scale measurement problem. Our Lean development establishes the limit of the doubling ratio, a sharp deterministic error threshold of 3 − 2√2, and conditional finite-step and extrapolation guarantees. Five elliptic curves illustrate the idea numerically.
 
 **Scope:** These are supporting results in real analysis and measurement uncertainty. They do not prove the Birch–Swinnerton-Dyer conjecture, certify an arbitrary curve's rank, or establish priority for an original solution. The full BSD verification is external. Research novelty and prize eligibility remain unconfirmed.
 
@@ -44,7 +44,20 @@ diff -u symbols.txt /tmp/bsd-symbols.txt
 python intervals.py
 ```
 
-See [interval results](intervals.txt). The 21 Lean statements cover general
-bounds and consistency tests. The three worked analytic-order deductions
+See [interval results](intervals.txt). The 27 Lean statements cover general
+bounds and consistency tests. The first three worked analytic-order deductions
 also rely on mathematical background and separate PARI/GP and Arb calculations.
 See the verification boundary in the exposition.
+
+## Higher orders
+
+Read [the order-three and order-four study](HIGHER-ORDERS.md). Open
+[experiment.html](experiment.html) in a browser from a local clone for
+the polynomial demonstration. Reproduce the higher-order checks with
+
+```sh
+gp -fq -s 128M independence.gp | diff -u independence.txt -
+gp -fq -s 128M higher.gp > /tmp/bsd-higher.txt
+python higher.py < /tmp/bsd-higher.txt
+python fourth.py < /tmp/bsd-higher.txt
+```

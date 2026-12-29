@@ -1,0 +1,1 @@
+degree 4 without central vanishing [689.232782 +/- 7.89e-7]

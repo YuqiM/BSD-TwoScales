@@ -462,6 +462,15 @@ theorem rank_sandwich {algebraic analytic lower : ℕ}
     (parity : analytic % 2 = lower % 2) (upper : analytic < lower + 2) :
     algebraic = lower ∧ analytic = lower := by omega
 
+/-- Cancel the unknown constant and quadratic terms simultaneously. -/
+theorem fourth_interval {C A D h x y z p q r : ℝ} (hh : 0 < h)
+    (hx : |x-(C+A*h^2+D*h^4)| ≤ p)
+    (hy : |y-(C+A*(2*h)^2+D*(2*h)^4)| ≤ q)
+    (hz : |z-(C+A*(3*h)^2+D*(3*h)^4)| ≤ r) :
+    |(5*x-8*y+3*z)/(120*h^4)-D| ≤ (5*p+8*q+3*r)/(120*h^4) := by
+  rw [abs_le] at hx hy hz ⊢
+  constructor <;> field_simp <;> linarith
+
 end TwoScales
 
 #print axioms TwoScales.doubling
@@ -491,3 +500,4 @@ end TwoScales
 #print axioms TwoScales.parity_intervals
 #print axioms TwoScales.tiny_term
 #print axioms TwoScales.rank_sandwich
+#print axioms TwoScales.fourth_interval

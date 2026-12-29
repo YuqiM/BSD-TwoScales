@@ -24,3 +24,4 @@
 'TwoScales.parity_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoScales.tiny_term' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoScales.rank_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.fourth_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
