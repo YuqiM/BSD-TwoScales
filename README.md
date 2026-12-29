@@ -22,13 +22,13 @@ Order of vanishing of an analytic function can be interpreted as a two-scale mea
 The repository pins Lean 4.34.1 and a Mathlib commit, including its transitive dependency manifest. From the repository root, with elan, Git and Python 3 available:
 
 ```sh
-lake exe cache get
+lake exe cache get $(awk '/^import / {print $2}' TwoScales.lean)
 bash scripts/verify.sh
 python -m pip install -r requirements.txt
 python examples.py
 ```
 
-The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. The 38-theorem CI run passed. Check Actions for the latest expanded run.
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. The 49-theorem CI run passed. Check Actions for the latest expanded run.
 
 ## Publication status
 
@@ -45,8 +45,7 @@ diff -u symbols.txt /tmp/bsd-symbols.txt
 python intervals.py
 ```
 
-See [interval results](intervals.txt). The 49 Lean statements cover general
-bounds and consistency tests. The first three worked analytic-order deductions
+See [interval results](intervals.txt). The 73 audited Lean statements include the explicit point-count series and their disk estimates. The first three worked analytic-order deductions
 also rely on mathematical background and separate PARI/GP and Arb calculations.
 See the verification boundary in the exposition.
 
@@ -59,6 +58,7 @@ the polynomial demonstration. Reproduce the higher-order checks with
 ```sh
 gp -fq -s 128M independence.gp | diff -u independence.txt -
 gp -fq -s 128M higher.gp > /tmp/bsd-higher.txt
+python check_coefficients.py < /tmp/bsd-higher.txt
 python higher.py < /tmp/bsd-higher.txt
 python fourth.py < /tmp/bsd-higher.txt
 ```

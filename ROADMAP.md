@@ -40,4 +40,9 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 - [x] Derive the shifted kernel integral bound and sum the series in Lean.
 - [x] Prove conditional disk estimates at conductors 5077 and 234446 and connect the latter to the three-sample coefficient theorem.
 - [x] Prepare a standalone review manuscript with five examples and credit the external proof.
-- [ ] Prove the actual Mellin identity and EulerSteps for the chosen curves in Lean. The current results take these as hypotheses.
+- [x] Derive EulerSteps from the point-count recursion, including characteristic two.
+- [x] Prove regularity, parity, disk estimates and the 9,000-term tail for the explicit series used for 234446.a1.
+- [x] Check 10,300 Fourier coefficients against a second point-count implementation, including a separate conductor and root sign check.
+- [x] Prove the fourth-coefficient interval conditional on three finite numerical inputs.
+- [ ] Certify the three rational enclosures of finite sums inside Lean. They are currently tested by Arb.
+- [ ] Identify the point-count series with the completed Hasse–Weil L-functions in Lean. The modularity and Mellin arguments remain external.

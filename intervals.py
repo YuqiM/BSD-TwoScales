@@ -4,13 +4,18 @@ from examples import coefficients, omitted_tail
 
 ctx.prec = 256
 
-def value_ball(N, h, a, root):
+def completed_partial(N, h, a, root):
     s = 1+h
     c = 2*arb.pi()/arb(N).sqrt()
     def part(z):
         return sum(an*(c*n).gamma_upper(z)/(c*n)**z
                    for n,an in enumerate(a) if an)
-    partial = (part(s)+root*part(2-s))*c**s/s.gamma()
+    return part(s)+root*part(2-s)
+
+def value_ball(N, h, a, root):
+    s = 1+h
+    c = 2*arb.pi()/arb(N).sqrt()
+    partial = completed_partial(N,h,a,root)*c**s/s.gamma()
     bound = omitted_tail(N,len(a)-1)
     error = arb(bound.numerator)/bound.denominator
     return partial + arb(0,error)

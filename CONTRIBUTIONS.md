@@ -13,3 +13,5 @@ ChatGPT developed the higher-order examples, reduction tests, three-sample check
 ChatGPT drafted the external proof guide, Cauchy estimates, exact sample counterexample and bounded quotient criterion. The external proofs were consulted as sources and were not reverified in this project.
 
 ChatGPT prepared MANUSCRIPT.md, formalized the shifted integral, series and conductor bounds, and developed the finite-set ambiguity and conditional separation arguments. Yuqi Meng has not yet approved the draft for publication.
+
+ChatGPT implemented the explicit point-count series, the kernel regularity and tail proofs, the rational interval implication, and the Python comparison against PARI/GP. These checks are part of the AI-assisted work. Independent human review remains outstanding.

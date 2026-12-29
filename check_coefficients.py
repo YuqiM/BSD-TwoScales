@@ -45,11 +45,46 @@ def coefficients(level, model, limit):
     return b[1:]
 
 
+def local_data(model):
+    """Use the semistable formulas only after checking minimality and c4."""
+    a1, a2, a3, a4, a6 = model
+    b2 = a1*a1 + 4*a2
+    b4 = a1*a3 + 2*a4
+    b6 = a3*a3 + 4*a6
+    b8 = a1*a1*a6 + 4*a2*a6 - a1*a3*a4 + a2*a3*a3 - a4*a4
+    c4 = b2*b2 - 24*b4
+    delta = -b2*b2*b8 - 8*b4**3 - 27*b6*b6 + 9*b2*b4*b6
+    if not delta:
+        raise ValueError("Singular model")
+    remaining = abs(delta)
+    level, sign, p = 1, -1, 2
+    while remaining > 1:
+        if p*p > remaining:
+            p = remaining
+        if remaining % p == 0:
+            v = 0
+            while remaining % p == 0:
+                remaining //= p
+                v += 1
+            if v >= 12 or c4 % p == 0:
+                raise ValueError("Outside the minimal semistable test")
+            ap = trace(p, model)
+            if abs(ap) != 1:
+                raise ValueError("Unexpected local factor")
+            level *= p
+            sign *= -ap
+            print(f"p={p} v(delta)={v} trace={ap} local sign={-ap}")
+        p += 1
+    return level, sign
+
+
 def check(rows):
     if len(rows) != len(MODELS):
         raise ValueError("Expected exactly two rows")
     for row, (level, sign, limit, model) in zip(rows, MODELS):
         n, w, data = row.split(' ', 2)
+        if local_data(model) != (level, sign):
+            raise ValueError("Local point counts disagree with level or sign")
         actual = json.loads(data)
         if (int(n), int(w), len(actual)) != (level, sign, limit):
             raise ValueError("Unexpected metadata or coefficient count")

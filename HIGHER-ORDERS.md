@@ -77,7 +77,8 @@ computational inputs even if the central value is unknown. It cannot
 establish that the quadratic coefficient vanishes.
 
 Both estimators share PARI Fourier coefficients and the same 320-bit Arb
-Mellin evaluation with a rational tail bound. The cross-check tests the
+finite Mellin evaluation. The fourth-order cross-check now uses a separate
+Lean-proved tail bound for the completed series. The cross-check tests the
 extraction formula only. Lean verifies the stated algebraic error
 implications, kernel majorant under hypotheses, disk constant simplification,
 Schwarz exclusion and rank logic. The Mellin identity, curve-specific
@@ -172,8 +173,7 @@ positive index. Either the coefficient has magnitude at most n or one
 has $n=pm$, $p\ge2$, $k\le m$ and
 $|b_n|\le p(|b_m|+|b_k|)$. In the usual Euler recursion, take k = m/p
 when the correction occurs and zero otherwise. Strong induction gives
-$|b_n|\le n^2$ because $2pm^2\le p^2m^2$. Instantiating that recursion
-for the actual curve remains external.
+$|b_n|\le n^2$ because $2pm^2\le p^2m^2$. The theorem model_steps now derives this bound for the point-count recurrence. The identification with the coefficients of the actual L-function uses the standard Euler factors.
 
 SplitAt asserts that the series with terms $b_n(K_n(z)+wK_n(-z))$
 sums to F(z). Given this identity and the growth bound, mellin_bound and
@@ -188,3 +188,62 @@ set of nonzero real sample points. The gap_zero lemma supplies the final
 logical step if a nonzero coefficient has a proved minimum magnitude.
 For the recorded quadratic enclosure, any independently justified gap
 strictly larger than 1.42 × 10⁻¹⁷ would suffice. No such bound was established.
+
+## The explicit series and the three finite inputs
+
+In TwoScales.lean, E3 and E4 name the two integral models and the
+specified levels. The names are labels. Their definitions do not include
+a rank assumption. For each x modulo a prime, two roots y and t of the
+same equation satisfy $(t-y)(t+y+a_1x+a_3)=0$. Thus a nonempty fiber
+is contained in a pair, even in characteristic two. Summing gives at
+most 2p affine points. Subtraction from p yields the trace bound.
+The recursion uses the smallest prime factor of n, with a separate
+base case for 0 and 1. This proves model_steps for arbitrary model data.
+
+The split series uses this sequence and a chosen sign. For each kernel,
+differentiating in z introduces a logarithm. On the unit disk the absolute
+derivative is bounded by $(1+x+x^2)e^{-rx}$ for $r=cn>0$, because
+$0\le\log(1+x)\le x$. The first three Gamma integrals control this bound.
+Dominated differentiation gives kernel_diff. Uniform summability on the
+closed disk gives boundary continuity, and locally uniform convergence
+gives holomorphy on the open disk. The two choices of sign give the two
+parities by direct substitution. See model_regular, series_even, series_odd,
+explicit_disk_E3, explicit_disk_E4 and explicit_fourth.
+
+The geometric majorant indexed from zero is
+$U_n=2q^{n+1}((n+1)/a+1/a^2)$. Shifting it by k gives
+$U_{n+k}\le q^k(1+ka)U_n$. For $a=6/485$, $q=485/491$ and
+$k=9000$, Lean proves $q^{100}\le3/10$, then
+$q^{9000}\le(3/10)^{90}$. Multiplying by $(1+9000a)B$ proves
+the absolute tail bound $10^{-38}$ throughout the closed unit disk.
+
+The theorem fourth_from_finite_sums needs only the three finite enclosures
+printed in [the manuscript](MANUSCRIPT.md). The script fourth.py checks
+them directly using incomplete Gamma functions. For a positive real t
+the substitution $v=cn(1+x)$ in the kernel integral gives
+$K_n(t)=(cn)^{-1-t}\Gamma(1+t,cn)$, and similarly for −t.
+This substitution and Arb's evaluation remain external. After adding the
+tail and applying the Taylor estimate, the exact Lean interval is
+$(689.2327818,689.2327828)$. The shorter displayed Arb ball in fourth.txt
+is rounded outward and therefore wider.
+
+### Local data check
+
+check_coefficients.py computes the discriminant, factors it by trial
+division and checks that every bad prime has discriminant valuation below
+12 and does not divide $c_4$. Thus these integral models are minimal and
+have multiplicative reduction at their bad primes. Using the semistable
+formulas, each such prime contributes exponent one to the conductor and
+local sign $-a_p$. The real place contributes −1.
+
+| Model | Bad prime | Discriminant valuation | Trace | Local sign |
+|---|---:|---:|---:|---:|
+| 5077.a1 | 5077 | 1 | −1 | +1 |
+| 234446.a1 | 2 | 2 | −1 | +1 |
+| 234446.a1 | 117223 | 1 | +1 | −1 |
+
+The resulting global signs are −1 and +1. For odd p the checker counts
+square roots of the discriminant in y, and for p = 2 it enumerates all
+four pairs. It compares the first 1,300 and 9,000 coefficients respectively
+with PARI/GP. It does not supply a formal proof of the conductor formulas
+or the equality of the split series with the continued Euler product.

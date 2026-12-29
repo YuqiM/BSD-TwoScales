@@ -38,3 +38,5 @@ The official pilot requires content review and committee selection for an exposi
 
 - [A Certified Four-Zero Disk for the Elliptic Curve 234446.a1](https://www.alphaxiv.org/abs/2612.certified-zero-disk-elliptic-curve), alphaXiv AI Track, December 5, 2026. The abstract reports a count with multiplicities in a tiny disk. A count in a disk does not force all those zeros to coincide. This citation is for comparison only. We did not verify or use its computations.
 - Our manuscript uses the numerical ambiguity of order two versus four to motivate the proof. The competing illustrated MathDB entry above focuses on local point counts and the global lattice. This difference in emphasis is an editorial choice. Originality and committee selection remain unconfirmed.
+
+For the local checks see the “Local data at primes of bad reduction” tables on the two LMFDB pages linked above. [MIT 18.783 Lecture 24](https://math.mit.edu/classes/18.783/2025/LectureNotes24.pdf) gives background on the conductor and L-function. The project uses those standard identifications externally.

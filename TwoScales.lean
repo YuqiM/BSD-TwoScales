@@ -10,8 +10,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! Two-scale order detection. Statements concern real or complex functions and
-two real observations. No assumption about elliptic curves is made. -/
+/-! Two-scale order detection. The last section constructs explicit split series
+from point counts. Identification with the Hasse–Weil L-functions is external. -/
 open Filter Topology
 namespace TwoScales
 
@@ -1105,6 +1105,87 @@ theorem fourth_from_boxes
   norm_num at bound
   constructor <;> linarith
 
+theorem shifted_majorant {a : ℝ} (ha : 0 < a) (n k : ℕ) :
+    limitTerm a (n+k) ≤ ((1/(1+a))^k * (1+k*a)) * limitTerm a n := by
+  let q := 1/(1+a)
+  have hq : 0 < q := by unfold q; positivity
+  have h : (((n:ℝ)+k)+1)/a + 1/a^2 ≤ (1+k*a)*(((n:ℝ)+1)/a + 1/a^2) := by
+    field_simp
+    nlinarith [show 0 ≤ (k:ℝ)*a^2*(n+1) by positivity]
+  unfold limitTerm
+  rw [Nat.cast_add, show n+k+1 = k+(n+1) by omega, pow_add]
+  exact (mul_le_mul_of_nonneg_left h (show 0 ≤ 2*(q^k*q^(n+1)) by positivity)).trans_eq (by
+    unfold q; ring)
+
+theorem model_tail {E : Model} {w z : ℂ} {a : ℝ} (ha : 0 < a) (hc : a ≤ rate E)
+    (hw : ‖w‖ = 1) (hz : ‖z‖ ≤ 1) (k : ℕ) :
+    ‖series E w z - ∑ n ∈ Finset.range k, summand E w n z‖ ≤
+      ((1/(1+a))^k * (1+k*a)) * (2*(2+a)/a^3) := by
+  have hs : HasSum (fun n => summand E w n z) (series E w z) :=
+    model_split (ha.trans_le hc) hw z hz
+  apply ((hasSum_nat_add_iff' k).mpr hs).norm_le_of_bounded
+    ((sum_majorant ha).mul_left ((1/(1+a))^k * (1+k*a)))
+  intro n
+  refine le_trans ?_ (shifted_majorant ha n k)
+  have hu := kernel_bound ha hc (Nat.succ_pos (n+k)) ((Complex.re_le_norm z).trans hz)
+  have hv := kernel_bound ha hc (Nat.succ_pos (n+k)) ((Complex.re_le_norm (-z)).trans
+    (show ‖-z‖ ≤ 1 by simpa using hz))
+  rw [show ‖kernel (rate E) (n+k).succ (-z)‖ = ‖w * kernel (rate E) (n+k).succ (-z)‖ by
+    rw [norm_mul, hw, one_mul]] at hv
+  simpa only [summand, limitTerm, Nat.cast_succ, Nat.cast_add, Nat.cast_one] using
+    term_majorant ha (Nat.succ_pos (n+k)) (euler_growth (model_steps E) (n+k+1)) hu hv
+
+theorem tail9000 {z : ℂ} (hz : ‖z‖ ≤ 1) :
+    ‖series E4 1 z - ∑ n ∈ Finset.range 9000, summand E4 1 n z‖ ≤ 1/10^38 := by
+  have hc : 6/485 ≤ rate E4 := by
+    have hr : Real.sqrt 234446 ≤ 485 := Real.sqrt_le_iff.mpr (by norm_num)
+    unfold rate
+    simp only [E4, Nat.cast_ofNat]
+    rw [div_le_div_iff₀ (by norm_num) (by positivity)]
+    linarith [Real.pi_gt_three]
+  have hq : (1/(1+6/485) : ℝ)^9000 ≤ (3/10:ℝ)^90 := by
+    rw [show (9000:ℕ) = 100*90 by decide, pow_mul]
+    exact pow_le_pow_left₀ (by positivity) (by norm_num) _
+  refine (model_tail (by norm_num) hc (norm_one (α := ℂ)) hz 9000).trans ?_
+  refine (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right hq (by positivity : 0 ≤ 1+(↑(9000:ℕ):ℝ)*(6/485)))
+      (by positivity : 0 ≤ 2*(2+(6/485:ℝ))/(6/485)^3)).trans ?_
+  norm_num
+
+noncomputable def finiteReading (k : ℝ) : ℝ :=
+  (∑ n ∈ Finset.range 9000, summand E4 1 n (↑(k*(1/10^7) : ℝ) : ℂ)).re
+
+private theorem add_tail_error {x a b : ℝ} (h : |b * 10^36 - x| ≤ 9/10)
+    (hd : |a - b| ≤ 1/10^38) : |a * 10^36 - x| ≤ 1 := by
+  rw [abs_le] at hd h ⊢
+  constructor <;> linarith
+
+private theorem complex_tail_error {x : ℝ} {a b : ℂ} (h : |b.re * 10^36 - x| ≤ 9/10)
+    (hd : ‖a - b‖ ≤ 1/10^38) : |a.re * 10^36 - x| ≤ 1 := by
+  apply add_tail_error h
+  rw [← Complex.sub_re]
+  exact (Complex.abs_re_le_norm _).trans hd
+
+theorem reading_bound {k x : ℝ} (hk : |k| ≤ 3)
+    (h : |finiteReading k * 10^36 - x| ≤ 9/10) :
+    |reading k * 10^36 - x| ≤ 1 := by
+  have hz : ‖(↑(k*(1/10^7) : ℝ) : ℂ)‖ ≤ 1 := by
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_mul,
+      abs_of_pos (by norm_num : (0:ℝ) < 1/10^7)]
+    linarith
+  unfold finiteReading at h
+  unfold reading
+  exact complex_tail_error h (tail9000 hz)
+
+theorem fourth_from_finite_sums
+    (hx : |finiteReading 1 * 10^36 - 68923278231| ≤ 9/10)
+    (hy : |finiteReading 2 * 10^36 - 1102772451695| ≤ 9/10)
+    (hz : |finiteReading 3 * 10^36 - 5582785536708| ≤ 9/10) :
+    6892327818/10^7 < coeffRe (series E4 1) 4 ∧
+    coeffRe (series E4 1) 4 < 6892327828/10^7 :=
+  fourth_from_boxes (reading_bound (by norm_num) hx)
+    (reading_bound (by norm_num) hy) (reading_bound (by norm_num) hz)
+
 
 end TwoScales
 
@@ -1177,3 +1258,8 @@ end TwoScales
 #print axioms TwoScales.explicit_disk_E4
 #print axioms TwoScales.explicit_fourth
 #print axioms TwoScales.fourth_from_boxes
+#print axioms TwoScales.shifted_majorant
+#print axioms TwoScales.model_tail
+#print axioms TwoScales.tail9000
+#print axioms TwoScales.reading_bound
+#print axioms TwoScales.fourth_from_finite_sums
