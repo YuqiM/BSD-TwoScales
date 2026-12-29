@@ -243,7 +243,7 @@ Even a small absolute noise floor could dominate that reading.
 ## Bounding the terms we leave out
 
 This analytic argument uses the Mellin representation above and the Euler
-coefficient recurrence used in examples.py. It is separate from the Lean
+coefficient recurrence used in examples.py. The finite-tail calculation is separate from the Lean
 development. To avoid a conflict with the measurement spacing k, write
 $c=2\pi/\sqrt N$ here. Let $1\le s\le 2$ and truncate both sums after L terms.
 
@@ -343,7 +343,7 @@ PARI/GP supplies the conductor, sign and central symbol. Arb encloses
 the finite sums at 256-bit working precision and we add the rational
 omitted-tail bound before division. The resulting ratios enclose the
 true ratios under those inputs. The comparisons do not use the reference
-ranks in examples.py. The arithmetic inputs, disk estimate and software
+ranks in examples.py. The arithmetic inputs, Mellin identity and software
 calculations are outside Lean. This argument does not derive the
 Mordell–Weil ranks or prove the general BSD formula. Curves vanishing
 above the parity-based minimum may give inconclusive results.
@@ -387,4 +387,4 @@ taking points to vanishing.
 The [reproduction guide](README.md) gives the Lean audit and the separate
 numerical checks. Compare the [axiom report](axioms.txt) with the actual
 hypotheses in each theorem. A clean axiom report cannot establish an
-assumption such as the disk bound for a particular completed function.
+assumption such as the Mellin identity for a particular completed function.

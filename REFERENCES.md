@@ -7,7 +7,7 @@
 - LMFDB curve 11.a1: https://www.lmfdb.org/EllipticCurve/Q/11/a/1
 - LMFDB curve 37.a1: https://www.lmfdb.org/EllipticCurve/Q/37/a/1
 
-These references support the background and numerical comparison. The local Lean check is for general real functions, including hypotheses on remainder bounds. The LMFDB comparisons are numerical illustrations and use supplied conductors and root signs. Neither the code nor the comparisons independently prove BSD. A comprehensive prior-art and competing-exposition review is still required.
+These references support the background and numerical comparison. The local Lean check covers real and complex analysis, including conditional disk estimates for two conductors. The LMFDB comparisons are numerical illustrations and use supplied conductors and root signs. Neither the code nor the comparisons independently prove BSD. A comprehensive prior-art and competing-exposition review is still required.
 
 ## Competing exposition (initial search, December 29, 2026)
 
@@ -33,3 +33,8 @@ The official pilot requires content review and committee selection for an exposi
 - [OpenAI, rank equality over Q, December 19](https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026), introduction and Theorems 1.1–1.3.
 - [OpenAI, leading coefficient over Q, December 25](https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026), Theorem 1.1 and section 1.1. This argument uses the earlier rank result.
 - [Mathlib Cauchy estimate](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Liouville.lean).
+
+## Nearby work and limits of verification
+
+- [A Certified Four-Zero Disk for the Elliptic Curve 234446.a1](https://www.alphaxiv.org/abs/2612.certified-zero-disk-elliptic-curve), alphaXiv AI Track, December 5, 2026. The abstract reports a count with multiplicities in a tiny disk. A count in a disk does not force all those zeros to coincide. This citation is for comparison only. We did not verify or use its computations.
+- Our manuscript uses the numerical ambiguity of order two versus four to motivate the proof. The competing illustrated MathDB entry above focuses on local point counts and the global lattice. This difference in emphasis is an editorial choice. Originality and committee selection remain unconfirmed.

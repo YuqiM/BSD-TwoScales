@@ -11,3 +11,5 @@ ChatGPT also implemented the subsequent generalizations, numerical enclosure tes
 ChatGPT developed the higher-order examples, reduction tests, three-sample check, interactive model and accompanying Lean lemmas and notes. These await independent human review.
 
 ChatGPT drafted the external proof guide, Cauchy estimates, exact sample counterexample and bounded quotient criterion. The external proofs were consulted as sources and were not reverified in this project.
+
+ChatGPT prepared MANUSCRIPT.md, formalized the shifted integral, series and conductor bounds, and developed the finite-set ambiguity and conditional separation arguments. Yuqi Meng has not yet approved the draft for publication.

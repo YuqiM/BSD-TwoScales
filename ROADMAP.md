@@ -37,3 +37,7 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 - [x] Derive the parity-restricted HasSum hypotheses directly from the Taylor expansion and functional equation.
 - [ ] Seek a curve-specific arithmetic certificate for the quadratic zero independent of the points-to-vanishing theorem. A bounded fourth-order quotient is equivalent here.
 - [ ] Instantiate the disk hypotheses for the particular completed functions inside Lean and verify the numerical inputs independently.
+- [x] Derive the shifted kernel integral bound and sum the series in Lean.
+- [x] Prove conditional disk estimates at conductors 5077 and 234446 and connect the latter to the three-sample coefficient theorem.
+- [x] Prepare a standalone review manuscript with five examples and credit the external proof.
+- [ ] Prove the actual Mellin identity and EulerSteps for the chosen curves in Lean. The current results take these as hypotheses.

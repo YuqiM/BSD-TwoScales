@@ -80,7 +80,7 @@ Both estimators share PARI Fourier coefficients and the same 320-bit Arb
 Mellin evaluation with a rational tail bound. The cross-check tests the
 extraction formula only. Lean verifies the stated algebraic error
 implications, kernel majorant under hypotheses, disk constant simplification,
-Schwarz exclusion and rank logic. The Mellin identity, its summation,
+Schwarz exclusion and rank logic. The Mellin identity, curve-specific
 arithmetic inputs and numerical runs remain outside that audit.
 
 ## What Lean now supplies
@@ -152,3 +152,39 @@ is the continuation of the Hasse–Weil Euler product for that same model
 via modularity. The factor relating it to G at zero has value
 $\sqrt N/(2π)$, which is nonzero. These checks explain the mathematical
 application. The repository does not import the external Lean project.
+
+## From a kernel integral to the bound for 234446.a1
+
+Define $c=2π/\sqrt N$ and shift the Mellin integral by writing $u=1+x$.
+The kernel in TwoScales.lean is
+
+$$K_n(z)=\int_0^\infty(1+x)^z e^{-cn(1+x)}\,dx.$$
+
+For $a=6/M$, $N\le M^2$ and positive M and N, we have $a\le c$.
+On $|z|\le1$, both z and −z have real part at most one. Thus each
+integrand has magnitude at most $q^n(1+x)e^{-anx}$ with
+$q=1/(1+a)$, using $1+a\le e^a$. The exact integral of the latter
+is $q^n(1/(an)+1/(an)^2)$. The Lean statements shifted_mass and
+kernel_bound prove these estimates, with the first two Gamma integrals.
+
+EulerSteps asks for a zero sentinel at index zero and a bound at each
+positive index. Either the coefficient has magnitude at most n or one
+has $n=pm$, $p\ge2$, $k\le m$ and
+$|b_n|\le p(|b_m|+|b_k|)$. In the usual Euler recursion, take k = m/p
+when the correction occurs and zero otherwise. Strong induction gives
+$|b_n|\le n^2$ because $2pm^2\le p^2m^2$. Instantiating that recursion
+for the actual curve remains external.
+
+SplitAt asserts that the series with terms $b_n(K_n(z)+wK_n(-z))$
+sums to F(z). Given this identity and the growth bound, mellin_bound and
+conductor_disk sum the majorant. For M = 72 and 485, disk5077 and
+disk234446 yield 7200 and 57394900/27 respectively. Finally fourth234446
+uses EulerSteps, the split identity on the closed disk, holomorphy with
+boundary continuity, even symmetry and $0<h<1/3$. Its conclusion is the
+three-sample error inequality. It does not require a central zero.
+
+The finite_alias lemma extends the polynomial construction to any finite
+set of nonzero real sample points. The gap_zero lemma supplies the final
+logical step if a nonzero coefficient has a proved minimum magnitude.
+For the recorded quadratic enclosure, any independently justified gap
+strictly larger than 1.42 × 10⁻¹⁷ would suffice. No such bound was established.

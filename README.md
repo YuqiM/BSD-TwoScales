@@ -8,7 +8,8 @@ Order of vanishing of an analytic function can be interpreted as a two-scale mea
 
 ## Repository map
 
-- [Exposition draft](EXPOSITION.md)
+- [Start here • When doubling looks like sixteen](MANUSCRIPT.md)
+- [Detailed derivations](EXPOSITION.md)
 - [Lean theorems](TwoScales.lean)
 - [Axiom audit](axioms.txt)
 - [Simulation](examples.py) and [recorded output](examples.txt)
@@ -27,7 +28,7 @@ python -m pip install -r requirements.txt
 python examples.py
 ```
 
-The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. The 27-theorem CI run passed. Check Actions for the latest expanded run.
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. The 38-theorem CI run passed. Check Actions for the latest expanded run.
 
 ## Publication status
 
@@ -44,7 +45,7 @@ diff -u symbols.txt /tmp/bsd-symbols.txt
 python intervals.py
 ```
 
-See [interval results](intervals.txt). The 38 Lean statements cover general
+See [interval results](intervals.txt). The 49 Lean statements cover general
 bounds and consistency tests. The first three worked analytic-order deductions
 also rely on mathematical background and separate PARI/GP and Arb calculations.
 See the verification boundary in the exposition.
