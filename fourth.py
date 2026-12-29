@@ -17,6 +17,10 @@ h = arb(1)/10**7
 def sample(k):
     t = k*h
     g = value_ball(N,t,coeff,1)*(1+t).gamma()/c**(1+t)
+    # Rational boxes used as explicit hypotheses in TwoScales.lean.
+    center = (68923278231, 1102772451695, 5582785536708)[k-1]
+    if not abs(g*10**36-center) < 1:
+        raise ValueError(f"Outside Lean input interval at sample {k}")
     return g + arb(0,B*t**6/(1-t**2))
 
 x,y,z = map(sample,(1,2,3))

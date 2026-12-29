@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.Complex.TaylorSeries
@@ -820,6 +822,290 @@ theorem gap_zero {A x e δ : ℝ} (enc : |x-A| ≤ e)
   linarith
 
 
+open Finset
+
+structure Model where
+  a₁ : ℤ
+  a₂ : ℤ
+  a₃ : ℤ
+  a₄ : ℤ
+  a₆ : ℤ
+  level : ℕ
+
+def E4 : Model := ⟨1,-1,0,-79,289,234446⟩
+def E3 : Model := ⟨0,0,1,-7,6,5077⟩
+
+def fiber (E : Model) (p : ℕ) [NeZero p] (x : ZMod p) : Finset (ZMod p) :=
+  univ.filter fun y => y^2 + (E.a₁*x + E.a₃)*y =
+    x^3 + E.a₂*x^2 + E.a₄*x + E.a₆
+
+theorem fiber_bound (E : Model) (p : ℕ) [Fact p.Prime] (x : ZMod p) :
+    (fiber E p x).card ≤ 2 := by
+  by_cases h : (fiber E p x).Nonempty
+  · obtain ⟨y, hy⟩ := h
+    have sub : fiber E p x ⊆ {y, -(E.a₁*x + E.a₃)-y} := by
+      intro t ht
+      have ht' := (mem_filter.mp ht).2
+      have hy' := (mem_filter.mp hy).2
+      have eq : (t-y)*(t+y+(E.a₁*x+E.a₃)) = 0 := by
+        linear_combination ht' - hy'
+      rcases mul_eq_zero.mp eq with l | r
+      · exact mem_insert.mpr (Or.inl (sub_eq_zero.mp l))
+      · apply mem_insert.mpr
+        right
+        apply mem_singleton.mpr
+        linear_combination r
+    exact (Finset.card_le_card sub).trans ((card_insert_le _ _).trans (by simp))
+  · simp [Finset.not_nonempty_iff_eq_empty.mp h]
+
+def affine (E : Model) (p : ℕ) [NeZero p] : ℕ :=
+  ∑ x : ZMod p, (fiber E p x).card
+
+theorem affine_bound (E : Model) (p : ℕ) [Fact p.Prime] :
+    affine E p ≤ 2*p := by
+  simpa [affine, ZMod.card, mul_comm] using
+    (sum_le_card_nsmul univ (fun x : ZMod p => (fiber E p x).card) 2
+      (fun x _ => fiber_bound E p x))
+
+noncomputable def trace (E : Model) (p : ℕ) : ℂ :=
+  if h : p.Prime then
+    letI : Fact p.Prime := ⟨h⟩
+    ((p : ℝ) - (affine E p : ℝ) : ℝ)
+  else 0
+
+theorem trace_bound (E : Model) {p : ℕ} (hp : p.Prime) : ‖trace E p‖ ≤ (p:ℝ) := by
+  let : Fact p.Prime := ⟨hp⟩
+  have h : (affine E p : ℝ) ≤ 2*p := by exact_mod_cast affine_bound E p
+  unfold trace
+  rw [dite_eq_left hp, Complex.norm_real, Real.norm_eq_abs, abs_le]
+  constructor <;> linarith [Nat.cast_nonneg (α := ℝ) (affine E p)]
+
+def correction (E : Model) (p m : ℕ) : ℕ :=
+  if p ∣ m ∧ ¬ p ∣ E.level then m / p else 0
+
+theorem correction_le (E : Model) (p m : ℕ) : correction E p m ≤ m := by
+  unfold correction
+  split
+  · exact Nat.div_le_self _ _
+  · exact Nat.zero_le _
+
+noncomputable def fourier (E : Model) (n : ℕ) : ℂ :=
+  if _h : 1 < n then
+    let p := n.minFac
+    let m := n/p
+    trace E p * fourier E m - p * fourier E (correction E p m)
+  else if n = 1 then 1 else 0
+termination_by n
+decreasing_by
+  all_goals
+    have lt := Nat.div_lt_self (by omega : 0 < n)
+      (Nat.minFac_prime (by omega : n ≠ 1)).two_le
+    first | exact lt | exact (correction_le _ _ _).trans_lt lt
+
+theorem model_steps (E : Model) : EulerSteps (fourier E) := by
+  constructor
+  · rw [fourier]; norm_num
+  intro n hn
+  by_cases h : 1 < n
+  · let p := n.minFac
+    let m := n/p
+    have hp : p.Prime := Nat.minFac_prime (by omega)
+    right
+    refine ⟨p, m, correction E p m, hp.two_le,
+      (Nat.mul_div_cancel' (Nat.minFac_dvd n)).symm, correction_le _ _ _, ?_⟩
+    rw [fourier, dite_eq_left h]
+    dsimp only
+    refine (norm_sub_le _ _).trans ?_
+    rw [norm_mul, norm_mul, Complex.norm_natCast, mul_add]
+    exact add_le_add (mul_le_mul_of_nonneg_right (trace_bound E hp) (norm_nonneg _)) le_rfl
+  · left
+    have he : n = 1 := by omega
+    subst n
+    rw [fourier]; norm_num
+
+open MeasureTheory Set Filter Topology
+
+noncomputable def wave (r : ℝ) (z : ℂ) (x : ℝ) : ℂ :=
+  ((↑(1+x) : ℂ)^z) * ↑(Real.exp (-(r*(1+x))))
+
+theorem wave_cont (r : ℝ) (z : ℂ) :
+    ContinuousOn (wave r z) (Ioi 0) := by
+  have c : Continuous (fun x : ℝ => (↑(1+x) : ℂ)) := by fun_prop
+  exact (c.continuousOn.cpow_const (fun x hx =>
+    Complex.ofReal_mem_slitPlane.mpr (by change 0 < x at hx; positivity))).mul
+      (by fun_prop : ContinuousOn (fun x : ℝ => (↑(Real.exp (-(r*(1+x)))) : ℂ)) (Ioi 0))
+
+theorem wave_bound {r x : ℝ} {z : ℂ} (hr : 0 < r) (hx : 0 < x) (hz : ‖z‖ ≤ 1) :
+    ‖wave r z x‖ ≤ (1+x)*Real.exp (-(r*x)) := by
+  unfold wave
+  rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity),
+      Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+  apply mul_le_mul _ _ (Real.exp_pos _).le (by positivity)
+  · simpa using Real.rpow_le_rpow_of_exponent_le (by linarith : 1 ≤ 1+x)
+      ((Complex.re_le_norm z).trans hz)
+  · exact Real.exp_le_exp.mpr (by linarith)
+
+theorem wave_deriv {x : ℝ} (hx : 0 < x) (r : ℝ) (z : ℂ) :
+    HasDerivAt (fun t => wave r t x) (wave r z x * ↑(Real.log (1+x))) z := by
+  have h : (↑(1+x) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (by positivity)
+  simpa [wave, Complex.ofReal_log (by positivity : 0 ≤ 1+x), mul_assoc, mul_comm,
+    mul_left_comm] using ((hasDerivAt_id' z).const_cpow (Or.inl h)).mul_const
+      (↑(Real.exp (-(r*(1+x)))) : ℂ)
+
+theorem kernel_diff {c : ℝ} {n : ℕ} (hc : 0 < c) (hn : 0 < n) :
+    DiffContOnCl ℂ (kernel c n) (Metric.ball 0 1) := by
+  let r : ℝ := c*n
+  have hr : 0 < r := by unfold r; positivity
+  let μ := volume.restrict (Ioi (0:ℝ))
+  have meas (z : ℂ) : AEStronglyMeasurable (wave r z) μ :=
+    (wave_cont r z).aestronglyMeasurable measurableSet_Ioi
+  have bound (z : ℂ) (hz : ‖z‖ ≤ 1) :
+      ∀ᵐ x ∂μ, ‖wave r z x‖ ≤ (1+x)*Real.exp (-(r*x)) := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
+    exact wave_bound hr hx hz
+  have int := (shifted_mass hr).2
+  change DiffContOnCl ℂ (fun z => ∫ x, wave r z x ∂μ) (Metric.ball 0 1)
+  constructor
+  · intro z hz
+    have hz' : ‖z‖ < 1 := by simpa using hz
+    have i3 : IntegrableOn (fun x : ℝ => x^2 * Real.exp (-(r*x))) (Ioi 0) := by
+      by_contra h
+      have H := Real.integral_rpow_mul_exp_neg_mul_Ioi (by norm_num : (0:ℝ)<3) hr
+      rw [show (3:ℝ)-1=2 by norm_num] at H
+      simp only [Real.rpow_two] at H
+      have hG := Real.Gamma_pos_of_pos (by norm_num : (0:ℝ)<3)
+      exact (show (1/r)^(3:ℝ)*Real.Gamma 3 ≠ 0 by positivity) (H.symm.trans (integral_undef h))
+    let D := fun (s : ℂ) (x : ℝ) => wave r s x * ↑(Real.log (1+x))
+    have md : AEStronglyMeasurable (D z) μ := by
+      have cont : ContinuousOn (fun x : ℝ => (↑(Real.log (1+x)) : ℂ)) (Ioi 0) :=
+        Complex.continuous_ofReal.comp_continuousOn ((continuous_const.add continuous_id).continuousOn.log
+          (fun x hx => by change 0 < x at hx; change (1:ℝ)+x ≠ 0; positivity))
+      exact ((wave_cont r z).mul cont).aestronglyMeasurable measurableSet_Ioi
+    have hi : Integrable (wave r z) μ := int.mono' (meas z) (bound z hz'.le)
+    suffices H : HasDerivAt (fun t => ∫ x, wave r t x ∂μ) (∫ x, D z x ∂μ) z from
+      H.differentiableAt.differentiableWithinAt
+    refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+      (Metric.isOpen_ball.mem_nhds hz) (Eventually.of_forall meas) hi md ?_ (int.add i3) ?_).2
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
+      intro t ht
+      change 0 < x at hx
+      dsimp only [D, Pi.add_apply]
+      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs,
+        abs_of_nonneg (Real.log_nonneg (by linarith : 1 ≤ 1+x))]
+      have hx1 := Real.log_le_sub_one_of_pos (by positivity : 0 < 1+x)
+      have hwt := wave_bound hr hx (show ‖t‖ ≤ 1 from le_of_lt (by simpa using ht))
+      exact (mul_le_mul hwt (by linarith : Real.log (1+x) ≤ x)
+        (Real.log_nonneg (by linarith)) (by positivity)).trans (by nlinarith [Real.exp_pos (-(r*x))])
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
+      exact fun t _ => wave_deriv hx r t
+  · refine continuousOn_of_dominated (fun z _ => meas z) (fun z hz => bound z ?_) int ?_
+    · simpa using (Metric.closure_ball_subset_closedBall hz)
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
+      exact fun t _ => (wave_deriv hx r t).continuousAt.continuousWithinAt
+
+noncomputable def rate (E : Model) := 2*Real.pi / Real.sqrt E.level
+
+noncomputable def summand (E : Model) (w : ℂ) (n : ℕ) (z : ℂ) : ℂ :=
+  fourier E (n+1)*(kernel (rate E) (n+1) z + w*kernel (rate E) (n+1) (-z))
+
+/-- This is the explicit split series. Identification with the continuation
+of the Hasse–Weil Euler product is a separate mathematical assertion. -/
+noncomputable def series (E : Model) (w z : ℂ) : ℂ := ∑' n, summand E w n z
+
+theorem summand_diff {E : Model} (h : 0 < rate E) (w : ℂ) (n : ℕ) :
+    DiffContOnCl ℂ (summand E w n) (Metric.ball 0 1) := by
+  have k := kernel_diff h (Nat.succ_pos n)
+  have kn := k.comp (g := fun z : ℂ => -z) (t := Metric.ball 0 1)
+    (differentiable_id.neg.diffContOnCl) (by intro z hz; simpa using hz)
+  exact (k.add (kn.const_smul w)).const_smul (fourier E (n+1))
+
+noncomputable def limitTerm (a : ℝ) (n : ℕ) : ℝ :=
+  2*(1/(1+a))^(n+1)*(((n:ℝ)+1)/a+1/a^2)
+
+theorem summand_bound {E : Model} (h : 0 < rate E) {w : ℂ} (hw : ‖w‖ = 1)
+    (n : ℕ) (z : ℂ) (hz : ‖z‖ ≤ 1) : ‖summand E w n z‖ ≤ limitTerm (rate E) n := by
+  have hu := kernel_bound h le_rfl (Nat.succ_pos n) ((Complex.re_le_norm z).trans hz)
+  have hv := kernel_bound h le_rfl (Nat.succ_pos n) ((Complex.re_le_norm (-z)).trans
+    (show ‖-z‖ ≤ 1 by simpa using hz))
+  rw [show ‖kernel (rate E) n.succ (-z)‖ = ‖w * kernel (rate E) n.succ (-z)‖ by
+    rw [norm_mul, hw, one_mul]] at hv
+  simpa only [summand, limitTerm, Nat.cast_succ, Nat.cast_add, Nat.cast_one] using
+    term_majorant h (Nat.succ_pos n) (euler_growth (model_steps E) (n+1)) hu hv
+
+theorem model_split {E : Model} (h : 0 < rate E) {w : ℂ} (hw : ‖w‖ = 1)
+    (z : ℂ) (hz : ‖z‖ ≤ 1) : SplitAt E.level w (fourier E) (series E w) z := by
+  have summable : Summable (fun n => summand E w n z) :=
+    (sum_majorant h).summable.of_norm_bounded (fun n => summand_bound h hw n z hz)
+  exact summable.hasSum
+
+theorem model_regular {E : Model} (h : 0 < rate E) {w : ℂ} (hw : ‖w‖ = 1) :
+    DiffContOnCl ℂ (series E w) (Metric.ball 0 1) := by
+  have su : Summable (limitTerm (rate E)) := (sum_majorant h).summable
+  apply DiffContOnCl.mk_ball
+  · exact Complex.differentiableOn_tsum_of_summable_norm su
+      (fun n => (summand_diff h w n).differentiableOn) Metric.isOpen_ball
+      (fun n z hz => summand_bound h hw n z (le_of_lt (by simpa using hz)))
+  · exact continuousOn_tsum (fun n => (summand_diff h w n).continuousOn_ball) su
+      (fun n z hz => summand_bound h hw n z (by simpa using hz))
+
+theorem series_even (E : Model) (z : ℂ) : series E 1 (-z) = series E 1 z := by
+  unfold series
+  apply tsum_congr
+  intro n
+  simp [summand, add_comm]
+
+theorem series_odd (E : Model) (z : ℂ) : series E (-1) (-z) = -series E (-1) z := by
+  unfold series
+  rw [← tsum_neg]
+  apply tsum_congr
+  intro n
+  simp only [summand, neg_neg]
+  ring
+
+theorem explicit_disk_E3 {z : ℂ} (hz : ‖z‖ ≤ 1) : ‖series E3 (-1) z‖ ≤ 7200 := by
+  have hp : 0 < rate E3 := by unfold rate; simp only [E3]; positivity
+  have hs := model_split hp (show ‖(-1:ℂ)‖ = 1 by simp) z hz
+  simp only [E3, Nat.cast_ofNat] at hs
+  exact disk5077 (fun n _ => euler_growth (model_steps E3) n) hz hs
+
+theorem explicit_disk_E4 {z : ℂ} (hz : ‖z‖ ≤ 1) :
+    ‖series E4 1 z‖ ≤ 57394900/27 := by
+  have hp : 0 < rate E4 := by unfold rate; simp only [E4]; positivity
+  have hs := model_split hp (show ‖(1:ℂ)‖ = 1 by simp) z hz
+  simp only [E4, Nat.cast_ofNat] at hs
+  exact disk234446 (fun n _ => euler_growth (model_steps E4) n) hz hs
+
+theorem explicit_fourth {h : ℝ} (hh : 0 < h) (hlt : 3*h < 1) :
+    let R := fun t : ℝ => (57394900/27)*t^6/(1-t^2)
+    let g := fun t : ℝ => (series E4 1 t).re
+    |(5*g h-8*g (2*h)+3*g (3*h))/(120*h^4)-coeffRe (series E4 1) 4| ≤
+      (5*R h+8*R (2*h)+3*R (3*h))/(120*h^4) := by
+  have hp : 0 < rate E4 := by unfold rate; simp only [E4]; positivity
+  apply analytic_fourth (model_regular hp (norm_one (α := ℂ))) _ (series_even E4) hh hlt
+  intro z hz
+  exact explicit_disk_E4 (le_of_eq (by simpa using hz))
+
+/-- Outward rational boxes tested independently by fourth.py. -/
+noncomputable def reading (k : ℝ) : ℝ :=
+  (series E4 1 (↑(k*(1/10^7) : ℝ) : ℂ)).re
+
+theorem fourth_from_boxes
+    (hx : |reading 1 * 10^36 - 68923278231| ≤ 1)
+    (hy : |reading 2 * 10^36 - 1102772451695| ≤ 1)
+    (hz : |reading 3 * 10^36 - 5582785536708| ≤ 1) :
+    6892327818/10^7 < coeffRe (series E4 1) 4 ∧
+    coeffRe (series E4 1) 4 < 6892327828/10^7 := by
+  have bound := explicit_fourth (h := 1/10^7) (by norm_num) (by norm_num)
+  dsimp only at bound
+  rw [show (series E4 1 (↑(1/10^7 : ℝ) : ℂ)).re = reading 1 by
+        unfold reading; rw [one_mul]] at bound
+  change |(5*reading 1-8*reading 2+3*reading 3)/(120*(1/10^7)^4) -
+    coeffRe (series E4 1) 4| ≤ _ at bound
+  rw [abs_le] at hx hy hz bound
+  norm_num at bound
+  constructor <;> linarith
+
+
 end TwoScales
 
 #print axioms TwoScales.doubling
@@ -872,3 +1158,22 @@ end TwoScales
 #print axioms TwoScales.fourth234446
 #print axioms TwoScales.finite_alias
 #print axioms TwoScales.gap_zero
+#print axioms TwoScales.fiber_bound
+#print axioms TwoScales.affine_bound
+#print axioms TwoScales.trace_bound
+#print axioms TwoScales.correction_le
+#print axioms TwoScales.model_steps
+#print axioms TwoScales.wave_cont
+#print axioms TwoScales.wave_bound
+#print axioms TwoScales.wave_deriv
+#print axioms TwoScales.kernel_diff
+#print axioms TwoScales.summand_diff
+#print axioms TwoScales.summand_bound
+#print axioms TwoScales.model_split
+#print axioms TwoScales.model_regular
+#print axioms TwoScales.series_even
+#print axioms TwoScales.series_odd
+#print axioms TwoScales.explicit_disk_E3
+#print axioms TwoScales.explicit_disk_E4
+#print axioms TwoScales.explicit_fourth
+#print axioms TwoScales.fourth_from_boxes

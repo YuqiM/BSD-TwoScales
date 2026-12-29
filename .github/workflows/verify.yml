@@ -36,5 +36,6 @@ jobs:
           gp -fq -s 128M independence.gp > "$RUNNER_TEMP/reductions.txt"
           diff -u independence.txt "$RUNNER_TEMP/reductions.txt"
           gp -fq -s 128M higher.gp > "$RUNNER_TEMP/higher.txt"
+          python check_coefficients.py < "$RUNNER_TEMP/higher.txt"
           python higher.py < "$RUNNER_TEMP/higher.txt"
           python fourth.py < "$RUNNER_TEMP/higher.txt"
