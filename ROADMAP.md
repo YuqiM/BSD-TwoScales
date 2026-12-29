@@ -8,7 +8,7 @@
 - [ ] Review literature on order estimation, Richardson extrapolation and worst-case relative measurement error.
 - [ ] Compare with competing MathDB BSD expositions and establish distinct educational value.
 - [ ] Expand the algebraic and analytic background and explain the actual published full proof with precise sources.
-- [ ] Develop certified error bounds for representative curves (tail and roundoff bounds). Clarify how rank-dependent hypotheses can be supplied without circularity.
+- [ ] Certify finite-sum rounding and Taylor errors for representative curves. Clarify how rank-dependent hypotheses can be supplied without circularity.
 - [ ] Confirm MathDB's adoption of the external complete Lean verification and current award availability.
 - [ ] Review all claims, attribution, license and authorship with Yuqi.
 - [ ] Obtain explicit approval before public release.
@@ -22,3 +22,4 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 - [x] Derive a sufficient error budget and prove global minimization at fixed k for positive order and positive error constants.
 - [x] Compare 389.a1 against 11.a1 to separate orders of the same parity.
 - [ ] Obtain independently certified numerical intervals before using finite samples to certify an order.
+- [x] Bound the omitted Mellin tails analytically and compute rational bounds for all three curves.

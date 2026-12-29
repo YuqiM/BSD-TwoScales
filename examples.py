@@ -28,11 +28,30 @@ def value(N, h, a):
                       for n,an in enumerate(a) if an)
     return (tail(s)+root*tail(2-s))*k**s/m.gamma(s)
 
+def omitted_tail(N, limit):
+    """Rational upper bound for the omitted L-series terms, 1 <= s <= 2.
+    See EXPOSITION.md. This excludes finite-sum roundoff.
+    """
+    from fractions import Fraction
+    from math import isqrt, factorial
+    if N < 11 or limit < 1:
+        raise ValueError("requires N >= 11 and a positive cutoff")
+    a = Fraction(6, isqrt(N-1)+1)
+    q = 1 / sum(a**j / factorial(j) for j in range(9))
+    m0 = limit + 1
+    return 72*q**m0*((m0/(1-q)+q/(1-q)**2)/a + 1/(a*a*(1-q)))
+
 if __name__ == '__main__':
     for N,r,ref in [(11,0,'0.25384186085591068433775892335'),
                     (37,1,'0.30599977383405230182048368332'),
                     (389,2,'0.75931650028842677023019260790')]:
-        a = coefficients(N,240 if N==389 else 72)
+        limit = 240 if N == 389 else 72
+        a = coefficients(N, limit)
+        tail_bound = omitted_tail(N, limit)
+        exponent = 0
+        while tail_bound * 10**(exponent+1) < 1:
+            exponent += 1
+        print(f"N={N}: omitted absolute tail < 10^(-{exponent})")
         print('LMFDB',str(N)+'.a1','h, L(1+h), L(1+2h), ratio, extrapolation')
         for j in [1,2,3,5,7]:
             h = m.mpf(10)**(-j)

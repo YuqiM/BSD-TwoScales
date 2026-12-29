@@ -80,7 +80,7 @@ The script counts affine points modulo primes, adds the point at infinity implic
 $$T(z)=\sum_{n\ge1} a_n(kn)^{-z}\Gamma(z,kn).$$
 
 Splitting the completed Mellin integral at 1 and using the functional equation gives
-$L(E,s)=k^s[T(s)+wT(2-s)]/\Gamma(s)$, where w is the root sign. The script truncates at n=72 with 40 decimal digits of working precision. The computation is illustrative. It has no certified tail or roundoff bound. The signs already contain parity information.
+$L(E,s)=k^s[T(s)+wT(2-s)]/\Gamma(s)$, where w is the root sign. The script truncates at n=72 with 40 decimal digits of working precision. The computation is illustrative. A later section gives an upper bound for the omitted tail. Finite-precision error is still uncertified. The signs already contain parity information.
 
 ## Reproduction and attribution
 
@@ -178,3 +178,41 @@ The ratio is computed without supplying r. The extrapolation uses r.
 The tabulated comparison is L''(E,1)/2!, approximately 0.7593165003.
 At the smallest step the inner reading is only about 7.59 × 10⁻¹⁵.
 Even a small absolute noise floor could dominate that reading.
+
+## Bounding the terms we leave out
+
+This analytic argument uses the Mellin representation above and the Euler
+coefficient recurrence used in examples.py. It is separate from the Lean
+development. To avoid a conflict with the measurement spacing k, write
+$c=2\pi/\sqrt N$ here. Let $1\le s\le 2$ and truncate both sums after L terms.
+
+First, $|a_n|\le n^2$. At each prime the affine equation has at most two
+solutions in y for each x, so $|a_p|\le p$. In the recursion for a composite
+n, take a prime divisor p. Induction bounds the first term by $n^2/p$.
+If the correction term is present it contributes at most $n^2/p^3$.
+Their sum is at most $n^2$ since p is at least two.
+
+For z equal to s or 2−s the integral kernel obeys
+
+$$\int_1^\infty u^{z-1}e^{-cnu}\,du
+\le e^{-cn}\left(\frac1{cn}+\frac1{(cn)^2}\right),$$
+
+because $u^{z-1}\le u$ there. Also $c<2$ for these conductors,
+$c^s\le4$, and $\Gamma(s)\ge\int_1^2 e^{-2}\,du>1/9$.
+Both sums together therefore cost a factor of at most 72.
+
+Set $a=6/\lceil\sqrt N\rceil<c$ and
+$q=1/(\sum_{j=0}^{8}a^j/j!)$. Then $e^{-c}<q<1$.
+Writing $m=L+1$ and summing the two geometric tails gives the following
+absolute error bound for a single L-value.
+
+$$72q^m\left[\frac1a\left(\frac m{1-q}+\frac q{(1-q)^2}\right)
++\frac1{a^2(1-q)}\right].$$
+
+The function omitted_tail evaluates this expression with rational arithmetic.
+The resulting bounds are below 10⁻⁴³ for 11.a1 (72 terms), 10⁻²³ for
+37.a1 (72 terms) and 10⁻²⁶ for 389.a1 (240 terms). The last bound
+is about twelve orders of magnitude smaller than the smallest tabulated
+rank-two inner value. Finite-sum rounding, cancellation and deviation from
+the leading monomial still need their own bounds. These estimates alone
+do not certify the observed order.
