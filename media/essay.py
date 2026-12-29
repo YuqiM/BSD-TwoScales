@@ -9,9 +9,9 @@ import sys,os
 root=Path(os.getenv('FONT_ROOT','/usr/share/fonts/truetype/artifacts'))
 for f,file in [('r','inter/Inter_400Regular.ttf'),('b','inter/Inter_700Bold.ttf'),('t','lora/Lora_400Regular.ttf'),('m','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')]:
     pm.registerFont(TTFont(f,str(root/file)))
-c=Canvas(sys.argv[1],pagesize=(612,792))
+c=Canvas(sys.argv[1],pagesize=(612,792),invariant=1)
 c.setTitle('When doubling looks like sixteen | An experiment in analytic rank')
-c.setAuthor('BSD-TwoScales • Project initiated by Yuqi Meng • AI-assisted draft')
+c.setAuthor('BSD-TwoScales • Project initiated by Yuqi Meng • AI-assisted exposition')
 dark='#132A3E'; sea='#086C68'; orange='#B84411'; gray='#465D68';rule='#CADAD8';paper='#FAFAF5'
 def tx(x,y,s,size=11,f='r',col=dark,center=False):
     w=pm.stringWidth(s,f,size)
@@ -31,7 +31,7 @@ def page(i,topic,title):
     ln(50,53,562,53)
     tx(49,99,title,30,'t');y=131
     ln(50,743,562,743)
-    tx(50,763,'JSP-000003     /     Exposition     /     Private review draft',8.5,'b',gray)
+    tx(50,763,'JSP-000003     /     Exposition     /     Edition 1.0 RC1',8.5,'b',gray)
     tx(467,763,'29 DEC 2026',8.5,'b',gray)
 def paragraph(s,size=11.45):
     global y
@@ -111,6 +111,7 @@ paragraph('Reduce the points in the order given on page 2. At each prime below, 
 table([55,133,233,328,391,455,518],[['Prime','Group size','Multiply by','P1','P2','P3','P4'],['5','10','5','0','1','1','0'],['11','18','9','0','0','1','0'],['23','30','15','1','0','1','0'],['73','82','41','0','1','1','1']])
 paragraph('The rows come from the group computations in independence.gp [5]. Try solving for the parities of the four coefficients of a relation. Row two forces the third coefficient to be even. Rows one and three then force the second and first to be even. The last row takes care of the fourth.')
 paragraph('Can we divide the relation by two? After halving the coefficients the new sum is killed by two. At the good prime 3 the group has order seven. Reduction injects rational two-torsion there, so this new sum must be zero. Repeating the argument forces every coefficient to be divisible by every power of two. All are zero. A torsion sum would give a relation on multiplication by its order.')
+paragraph('Lean checks this descent in Parity.lean [5] given the four maps, their values and the absence of rational two-torsion. The reductions and the test at 3 are external inputs.',10.6)
 sub('The step no ratio can replace')
 paragraph('We have proved rank at least four. The points-to-vanishing direction of the external theorem [3] gives m at least four. This is where the deep arithmetic enters the example. If the coefficient of degree four is nonzero, the two bounds meet. Page 4 tests that coefficient without assuming the lower bound.')
 finish()
@@ -128,7 +129,7 @@ paragraph('The inequalities now read 4 ≤ rank ≤ m ≤ 4. Factoring out the f
 finish()
 page(5,'Proof and evidence','What closes the argument?')
 sub('How the external proof connects the counts')
-paragraph('OpenAI’s December 19 manuscript [3] obtains the two inequalities separately. A key observation is that a point fixed by an iterate of Frobenius lies where its graph meets the diagonal. Such intersections encode point counts over finite fields. A weighted average of the counts detects the central order through the logarithmic derivative of the L-function.',10.9)
+paragraph('OpenAI’s December 19 manuscript [3] obtains the two inequalities separately. A key observation is that a point fixed by an iterate of Frobenius lies where its graph meets the diagonal. Such intersections encode point counts over finite fields. A weighted average of normalized counts detects the central order through the logarithmic derivative of the L-function.',10.9)
 paragraph('For r independent rational directions, translate vanishing conditions on spaces of sections. A height comparison bounds the same change below by 2r and above by r + Q, to leading order. Q records coincidences after reduction. Uniform control of the errors lets the authors average Q to recover m. This gives r ≤ m. Conversely, varying pairs of conditions produces cross terms. Their Gram matrices detect directions of translation, from which the proof constructs independent rational points. This gives m ≤ r. Our example uses only the first direction.',10.9)
 sub('Which steps can be checked here?')
 paragraph('Write bₙ for the Dirichlet coefficients of L. The split series sums bₙ times the integral of (uᵗ + u⁻ᵗ) exp(−cnu) from 1 to infinity. Take 9,000 terms at h, 2h and 3h as on page 4. Multiply the real parts by 10³⁶. The target radius is 0.9 about each center below. The additional infinite tail costs at most 0.01 in these units.',10.9)
@@ -140,7 +141,7 @@ urls=[
 ('2   MathDB #315850, rank statement over the rationals and refined formula.','https://mathdb.com/p/315850/birch-and-swinnerton-dyer-conjecture'),
 ('3   OpenAI, On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q, §1.','https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026'),
 ('4   A. V. Sutherland, independent verification files for weak BSD, 20 December 2026.','https://math.mit.edu/~drew/openai-bsd/index.html'),
-('5   BSD-TwoScales, private code and numerical checks at 1bf8e172. See CERTIFICATION.md.','https://github.com/YuqiM/BSD-TwoScales/tree/1bf8e1720cf87bd487d674e0135b507574d90e53')]
+('5   BSD-TwoScales, code and numerical checks at c53b0fa4. See CERTIFICATION.md.','https://github.com/YuqiM/BSD-TwoScales/tree/c53b0fa4e4583c2b127b7a14c5a8515a116e5a54')]
 for label,url in urls:
     tx(50,y,label,9.8,'r',sea);c.linkURL(url,(50,792-y-3,562,792-y+10),relative=0);y+=17
 y+=6

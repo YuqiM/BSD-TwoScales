@@ -1,0 +1,138 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.800
+Double the input.
+
+00:00:02.800 --> 00:00:06.300
+The reading grows almost sixteen times as large.
+
+00:00:06.300 --> 00:00:10.000
+A fourth power does exactly that.
+
+00:00:10.000 --> 00:00:15.700
+So, have we found a zero of order four?
+
+00:00:16.000 --> 00:00:19.900
+Let’s move closer to zero and try again.
+
+00:00:20.500 --> 00:00:23.400
+Watch the orange curve.
+
+00:00:23.400 --> 00:00:28.500
+The ratio drops, all the way down towards four.
+
+00:00:28.500 --> 00:00:32.800
+We slipped in a tiny multiple of the square.
+
+00:00:32.800 --> 00:00:36.800
+Close enough to zero, the square wins.
+
+00:00:36.800 --> 00:00:40.000
+The order was two all along.
+
+00:00:40.000 --> 00:00:42.200
+Try a point yourself.
+
+00:00:42.200 --> 00:00:46.800
+Put zero in for x, and seventeen in for y.
+
+00:00:46.800 --> 00:00:51.000
+Both sides give 289.
+
+00:00:51.300 --> 00:00:53.500
+There’s another count.
+
+00:00:53.500 --> 00:00:58.100
+Reduce the equation modulo a prime and count the solutions.
+
+00:00:58.100 --> 00:01:03.500
+Counts at different primes build a function called the L-function.
+
+00:01:03.500 --> 00:01:08.000
+Each row tests whether a sum of coefficients is even.
+
+00:01:08.000 --> 00:01:11.500
+Look at the second row.
+
+00:01:11.500 --> 00:01:14.900
+The only one sits in column three.
+
+00:01:14.900 --> 00:01:19.000
+That forces the third coefficient to be even.
+
+00:01:19.000 --> 00:01:21.400
+Every coefficient is even.
+
+00:01:21.400 --> 00:01:25.900
+We can halve the relation because this curve
+has no rational point of order two.
+
+00:01:25.900 --> 00:01:27.300
+Repeat forever.
+
+00:01:27.300 --> 00:01:29.700
+Only zero can survive.
+
+00:01:29.700 --> 00:01:32.700
+The four points give four independent directions.
+
+00:01:32.700 --> 00:01:37.000
+We call the total number of independent directions the rank.
+
+00:01:37.000 --> 00:01:42.000
+Near the center, look for the first power
+with a nonzero coefficient.
+
+00:01:42.000 --> 00:01:46.000
+Its exponent is the analytic rank.
+
+00:01:46.000 --> 00:01:50.200
+The prediction is that these two ranks always agree.
+
+00:01:50.200 --> 00:01:53.500
+For our example, the completed function is even.
+
+00:01:53.500 --> 00:01:57.000
+Its expansion uses only even powers.
+
+00:01:57.000 --> 00:02:02.500
+For our curve, three readings let us isolate the fourth power.
+
+00:02:02.500 --> 00:02:08.500
+Multiply by five, minus eight, and three, then add.
+
+00:02:08.500 --> 00:02:11.800
+The constant and the square cancel.
+
+00:02:11.800 --> 00:02:17.000
+We can measure the fourth coefficient
+even if the square is still there.
+
+00:02:17.900 --> 00:02:20.600
+So what rules out the square?
+
+00:02:20.600 --> 00:02:23.000
+The four points are independent.
+
+00:02:23.000 --> 00:02:27.000
+Here we use one direction of the proof by OpenAI.
+
+00:02:27.000 --> 00:02:30.000
+The rank cannot exceed the order of vanishing.
+
+00:02:30.000 --> 00:02:32.500
+The fourth coefficient is nonzero.
+
+00:02:32.500 --> 00:02:36.000
+Our numerical bounds give the other direction for this curve.
+
+00:02:36.000 --> 00:02:39.500
+Read the essay to see which checks are formal.
+
+00:02:39.500 --> 00:02:43.000
+Together, those facts explain the sixteen.
+
+00:02:43.000 --> 00:02:51.000
+Yuqi Meng · BSD-TwoScales 
+ OpenAI rank proof, 19 December 2026. 
+ AI-assisted production and synthetic narration.

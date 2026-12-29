@@ -1,6 +1,8 @@
 # BSD TwoScales
 
-Private working research for a possible Justin Sun Prize exposition entry (JSP-000003).
+**When doubling looks like sixteen** · JSP-000003 · Exposition · Release candidate 1
+
+[Read the illustrated essay](media/rc1/TwoScales-Essay-RC1.pdf) · [Watch the 2:51 film](media/rc1/TwoScales-Film.mp4) · [Read the transcript](media/TRANSCRIPT.md) · [Review the entry](SUBMISSION.md)
 
 Order of vanishing of an analytic function can be interpreted as a two-scale measurement problem. Our Lean development establishes the limit of the doubling ratio, a sharp deterministic error threshold of 3 − 2√2, and conditional finite-step and extrapolation guarantees. Five elliptic curves illustrate the idea numerically.
 
@@ -30,7 +32,7 @@ python examples.py
 python term_check.py
 ```
 
-The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The audit checks 73 base results, 23 interval entries, four integer point-count results, one precise rate bound and three parity results. The build regenerates the integer lists and rate witnesses in a temporary directory. See [the numerical proof](CERTIFICATION.md) for the remaining term hypotheses and the distinction between kernel and Arb checks.
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The audit checks 73 base results, 23 interval entries, four integer point-count results, one precise rate bound and three parity results, for 104 total. The build regenerates the integer lists and rate witnesses in a temporary directory. See [the numerical proof](CERTIFICATION.md) for the remaining term hypotheses and the distinction between kernel and Arb checks.
 
 ## Publication status
 

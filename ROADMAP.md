@@ -6,7 +6,7 @@
 - [x] Reproduce two numerical experiments.
 - [x] Confirm initial nine-theorem GitHub Actions verification.
 - [ ] Review literature on order estimation, Richardson extrapolation and worst-case relative measurement error.
-- [ ] Compare with competing MathDB BSD expositions and establish distinct educational value.
+- [x] Compare with existing MathDB expositions and document the measurement-based approach. Independent assessment is pending.
 - [x] Expand the algebraic and analytic background and explain the external rank proof and leading coefficient strategy with precise sources.
 - [ ] Certify finite-sum rounding and Taylor errors for representative curves. Clarify how rank-dependent hypotheses can be supplied without circularity.
 - [ ] Confirm MathDB's adoption of the external complete Lean verification and current award availability.
@@ -50,3 +50,7 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 - [x] Prove the integer coefficient recurrence agrees at every index and justify completing the square for odd primes.
 - [ ] Prove the three finite enclosures unconditionally. Start with the coefficient evaluator and outward-rounded power bounds, then discharge EndpointChecks.
 - [ ] Identify the point-count series with the completed Hasse–Weil L-functions in Lean. The modularity and Mellin arguments remain external.
+
+- [x] Prove parity descent from four supplied homomorphisms and injectivity of doubling.
+- [x] Render the illustrated essay and narrated film with captions and a descriptive transcript.
+- [ ] Record the final release and submission decisions in accordance with [the release checklist](SUBMISSION.md).

@@ -1,7 +1,5 @@
-"""Draw the review film. Pass a directory with the five selected voice takes
-0.wav, 1.wav, 3.wav, 4.wav, 5old.wav (or '-' for a caption-only cut) and output MP4.
-Requires ffmpeg, Pillow, and Inter, Lora and DejaVu fonts. Use FONT_ROOT for paths.
-"""
+"""Render with python media/film.py - silent.mp4 or supply a voice directory
+in place of the dash. See media/README.md for full reproduction details."""
 from PIL import Image,ImageDraw,ImageFont
 import sys,os,math,subprocess as sp
 from functools import lru_cache
@@ -25,7 +23,7 @@ def ease(v):
     return a*a*(3-2*a)
 def head(n,topic,title):
     txt(66,49,'TWO SCALES     /     '+topic,19,cyan,'b')
-    txt(1210,49,'0'+str(n)+'   /   07',19,gray,'a','rm')
+    txt(1210,49,'JSP-000003',19,gray,'a','rm')
     D.line((66,81,1214,81),line,2)
     txt(65,138,title,53,pale,'t')
 def center(y,t,s=32,col=pale,st='m'):
@@ -38,15 +36,70 @@ def caption(t):
 cues=[
 (1,2.8,'Double the input.'),(2.8,6.3,'The reading grows almost sixteen times as large.'),(6.3,10,'A fourth power does exactly that.'),(10,15.7,'So, have we found a zero of order four?'),(16,19.9,"Let’s move closer to zero and try again."),
 (20.5,23.4,'Watch the orange curve.'),(23.4,28.5,'The ratio drops, all the way down towards four.'),(28.5,32.8,'We slipped in a tiny multiple of the square.'),(32.8,36.8,'Close enough to zero, the square wins.'),(36.8,40,'The order was two all along.'),
-(40,46,'Check the point (0, 17). What happens when you set x equal to zero?'),(46,54,'We can add points on a curve. The rank counts independent directions|among points with rational coordinates.'),
-(54.3,56.5,'There’s another count.'),(56.5,61.1,'Reduce the equation modulo a prime and count the solutions.'),(61.1,66.3,'Counts at different primes build a function called the L-function.'),(66.3,74,'Birch and Swinnerton-Dyer predicted that its order|of vanishing at one equals the rank.'),
-(74,79.5,'For our curve, three readings let us isolate the fourth power.'),(79.5,85.5,'Multiply by five, minus eight, and three, then add.'),(85.5,88.8,'The constant and the square cancel.'),(88.8,94,'We can measure the fourth coefficient|even if the square is still there.'),
-(94.9,97.6,'So what rules out the square?'),(97.6,100,'The four points are independent.'),(100,106.8,'The points-to-vanishing theorem gives order at least four.'),
-(106.8,110,'The fourth coefficient is nonzero.'),(110,114,'Together, those facts explain the sixteen.')]
-def frame(t):
+(40,42.2,'Try a point yourself.'),(42.2,46.8,'Put zero in for x, and seventeen in for y.'),(46.8,51,'Both sides give 289.'),
+(51.3,53.5,'There’s another count.'),(53.5,58.1,'Reduce the equation modulo a prime and count the solutions.'),(58.1,63.5,'Counts at different primes build a function called the L-function.'),
+(63.5,68,'Each row tests whether a sum of coefficients is even.'),
+(68,71.5,'Look at the second row.'),(71.5,74.9,'The only one sits in column three.'),(74.9,79,'That forces the third coefficient to be even.'),
+(79,81.4,'Every coefficient is even.'),(81.4,85.9,'We can halve the relation because this curve|has no rational point of order two.'),
+(85.9,87.3,'Repeat forever.'),(87.3,89.7,'Only zero can survive.'),(89.7,92.7,'The four points give four independent directions.'),
+(92.7,97,'We call the total number of independent directions the rank.'),
+(97,102,'Near the center, look for the first power|with a nonzero coefficient.'),(102,106,'Its exponent is the analytic rank.'),
+(106,110.2,'The prediction is that these two ranks always agree.'),(110.2,113.5,'For our example, the completed function is even.'),(113.5,117,'Its expansion uses only even powers.'),
+(117,122.5,'For our curve, three readings let us isolate the fourth power.'),(122.5,128.5,'Multiply by five, minus eight, and three, then add.'),(128.5,131.8,'The constant and the square cancel.'),(131.8,137,'We can measure the fourth coefficient|even if the square is still there.'),
+(137.9,140.6,'So what rules out the square?'),(140.6,143,'The four points are independent.'),
+(143,147,'Here we use one direction of the proof by OpenAI.'),(147,150,'The rank cannot exceed the order of vanishing.'),
+(150,152.5,'The fourth coefficient is nonzero.'),(152.5,156,'Our numerical bounds give the other direction for this curve.'),
+(156,159.5,'Read the essay to see which checks are formal.'),(159.5,163,'Together, those facts explain the sixteen.')]
+def matrix(t):
+    head(4,'INDEPENDENCE','Could a combination vanish?')
+    center(222,'a P₁ + b P₂ + c P₃ + d P₄ = 0',34,pale)
+    for j,k in enumerate(['Prime','a','b','c','d']):
+        txt(153+j*123,284,k,24,gray,'b','mm')
+    for i,(p,row) in enumerate([(5,[0,1,1,0]),(11,[0,0,1,0]),(23,[1,0,1,0]),(73,[0,1,1,1])]):
+        y=338+61*i
+        if (68<=t<77 and i==1) or t>=77+[0,0,.7,1.4][i]:
+            D.rounded_rectangle((84,y-26,693,y+26),10,fill=line)
+        txt(153,y,str(p),29,pale,'m','mm')
+        for j,v in enumerate(row):
+            txt(276+123*j,y,str(v),32,hot if v else gray,'b','mm')
+    if t<68:
+        txt(752,353,'Reduce each point.',28,cyan,'b')
+        txt(752,413,'Multiply by half the',27,pale)
+        txt(752,453,'finite group size.',27,pale)
+        txt(752,525,'0 = identity    1 = order two',23,gray)
+    elif t<81.4:
+        for j,(when,msg) in enumerate([(68,'11     c is even'),(77,'5       b + c is even'),(77.7,'23     a + c is even'),(78.4,'73     b + c + d is even')]):
+            if t>=when:txt(755,326+j*62,msg,28,cyan if j==0 else pale,'m')
+    else:
+        txt(740,333,'At the prime 3',29,cyan,'b')
+        txt(740,394,'Group size = 7',30,pale)
+        txt(740,456,'No rational 2-torsion',29,pale)
+        if t>=86:txt(740,524,'a = b = c = d = 0',33,hot,'m')
+def frame(clock):
     global D
     im=Image.new('RGB',(1280,720),ink);D=ImageDraw.Draw(im)
-    if t<20:
+    if clock<51:t=clock
+    elif clock<63.5:t=clock+3
+    elif clock<97:t=60
+    elif clock<117:t=70
+    elif clock<143:t=clock-43
+    elif clock<150:t=100+6.6*(clock-143)/7
+    elif clock<159.5:t=108
+    elif clock<163:t=112
+    else:t=116
+    if 63.5<=clock<89.7:matrix(clock)
+    elif 89.7<=clock<97:
+        head(4,'THE LATTICE','How many independent directions?')
+        center(284,'P₁       P₂       P₃       P₄',55,cyan)
+        center(392,'No nontrivial integer relation',37)
+        center(514,'rank E(ℚ) ≥ 4',46,hot)
+    elif 152.5<=clock<159.5:
+        head(6,'EVIDENCE','Where the two bounds meet')
+        center(275,'4  ≤  rank  ≤  order  ≤  4',47,cyan)
+        center(372,'Lean proves the implication from the numerical bounds.',29)
+        center(444,'Arb checks the 24,000 individual comparisons.',29)
+        center(515,'The general rank theorem is external.',27,hot)
+    elif t<20:
         head(1,'A MEASUREMENT','When doubling looks like sixteen')
         txt(72,243,'Input',24,gray,'b')
         txt(247,243,'Reading relative to f(h)',24,gray,'b')
@@ -116,6 +169,7 @@ def frame(t):
         center(302,'rank E(ℚ)   =   ordₛ₌₁ L(E, s)',57,cyan)
         center(434,'How many independent directions?     How many powers of (s − 1)?',29,pale,'a')
         center(533,'G(t) is the completed L-function at 1 + t. Its order is unchanged.',25,gray,'a')
+        if clock<106:center(220,'L(E, 1 + t) = tᵐ × a factor nonzero at 0',26,hot)
     elif t<94:
         head(5,'THREE READINGS','Measure the fourth coefficient')
         center(220,'G(t) = C + A t² + D t⁴ + higher even powers',33,cyan)
@@ -141,28 +195,32 @@ def frame(t):
             center(505,'Arb enclosures + analytic error bound',26,gray,'a')
         else:center(457,'G(2h) / G(h)   →   2⁴ = 16',49,cyan)
     else:
-        head(7,'SOURCES   /   PRIVATE REVIEW','When doubling looks like sixteen')
+        head(7,'SOURCES   /   EXPOSITION','When doubling looks like sixteen')
         for j,(a,b) in enumerate([('Project','Yuqi Meng   /   BSD-TwoScales'),('Rank argument','OpenAI, elliptic curves over ℚ, 19 December 2026'),('Computations','PARI/GP and Arb. Lean checks conditional bounds.'),('Production','ChatGPT assistance and synthetic narration')]):
             txt(68,251+77*j,a,24,cyan,'b');txt(356,251+77*j,b,26,pale,'m')
         center(595,'See the companion essay for the hypotheses and references.',26,gray,'a')
     if t<114:D.line((66,599,1214,599),line,2)
-    caption(t)
-    D.rectangle((0,714,1280*t/122,720),fill=cyan)
+    caption(clock)
+    D.rectangle((0,714,1280*clock/171,720),fill=cyan)
     return im
 
 if __name__=='__main__':
     folder,dest=sys.argv[1:]
     cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(F),'-i','-']
     if folder!='-':
-        inputs=[('0',1,20,1),('1',.4,20,20.4),('3',.4,12.28,54.4),('4',.2,20,74.2),('5old',.5,5.85,94.5),('5old',12.9,20,106.9)]
+        inputs=[('0',1,20,1),('1',.4,20,20.4),('N0',.2,9.78,40.2),
+                ('3',.4,12.28,51.4),('N1',6.5,16.88,68),('N2',.2,10.4,79.2),
+                ('N2',12.62,19.9,89.7),('N3',.2,19.8,97.2),('4',.2,20,117.2),
+                ('5old',.5,5.85,137.5),('N4',.2,7,143.2),('5old',12.9,15.5,150),
+                ('N4',13.18,20,152.6),('5old',15.85,20,159.45)]
         filters=''
         for j,(file,a,b,d) in enumerate(inputs,1):
             cmd+=['-i',str(Path(folder)/(file+'.wav'))]
             filters+=f'[{j}:a]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={b-a-.06}:d=0.05,adelay={round(1000*d)}:all=1[v{j}];'
-        filters+=''.join(f'[v{i}]' for i in range(1,7))+'amix=inputs=6:normalize=0,apad=whole_dur=122,alimiter=limit=0.93[m]'
+        filters+=''.join(f'[v{i}]' for i in range(1,len(inputs)+1))+f'amix=inputs={len(inputs)}:normalize=0,apad=whole_dur=171,alimiter=limit=0.93[m]'
         cmd+=['-filter_complex',filters,'-map','0:v','-map','[m]','-c:a','aac','-b:a','160k']
     cmd+=['-c:v','libx264','-threads','4','-crf','16','-preset','veryfast','-pix_fmt','yuv420p','-movflags','+faststart',dest]
     p=sp.Popen(cmd,stdin=sp.PIPE)
-    for i in range(122*F):p.stdin.write(frame(i/F).tobytes())
+    for i in range(171*F):p.stdin.write(frame(i/F).tobytes())
     p.stdin.close()
     if p.wait():raise SystemExit('Encoding failed')

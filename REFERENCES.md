@@ -40,3 +40,13 @@ The official pilot requires content review and committee selection for an exposi
 - Our manuscript uses the numerical ambiguity of order two versus four to motivate the proof. The competing illustrated MathDB entry above focuses on local point counts and the global lattice. This difference in emphasis is an editorial choice. Originality and committee selection remain unconfirmed.
 
 For the local checks see the “Local data at primes of bad reduction” tables on the two LMFDB pages linked above. [MIT 18.783 Lecture 24](https://math.mit.edu/classes/18.783/2025/LectureNotes24.pdf) gives background on the conductor and L-function. The project uses those standard identifications externally.
+
+## Exposition comparison, 29 December 2026
+
+The [MathDB problem discussion](https://mathdb.com/p/m2cceec934a6/birch-and-swinnerton-dyer-conjecture)
+includes an extended proof walkthrough by Eugene Sandugey, Yao Xu’s discussion
+of rank equality and an illustrated exposition with a finite-field laboratory.
+This project starts with a misleading observed ratio and asks what extra
+evidence makes it conclusive. The short film works through one parity test
+and one three-sample calculation. The comparison concerns emphasis and format.
+It establishes neither novelty nor selection priority.
