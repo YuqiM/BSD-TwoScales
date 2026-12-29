@@ -1,0 +1,34 @@
+# BSD TwoScales
+
+Private working research for a possible Justin Sun Prize exposition entry (JSP-000003).
+
+Order of vanishing of an analytic function can be interpreted as a two-scale measurement problem. Our Lean development establishes the limit of the doubling ratio, a sharp deterministic error threshold of 3 − 2√2, and conditional finite-step and extrapolation guarantees. Two elliptic curves illustrate the idea numerically.
+
+**Scope:** These are supporting results in real analysis and measurement uncertainty. They do not prove the Birch–Swinnerton-Dyer conjecture, certify an arbitrary curve's rank, or establish priority for an original solution. The full BSD verification is external. Research novelty and prize eligibility remain unconfirmed.
+
+## Repository map
+
+- [Exposition draft](EXPOSITION.md)
+- [Lean theorems](TwoScales.lean)
+- [Axiom audit](axioms.txt)
+- [Simulation](examples.py) and [recorded output](examples.txt)
+- [Research tasks](ROADMAP.md)
+- [Human–AI contributions](CONTRIBUTIONS.md)
+- [References and review status](REFERENCES.md)
+
+## Reproduction
+
+The repository pins Lean 4.34.1 and a Mathlib commit, including its transitive dependency manifest. From the repository root, with elan, Git and Python 3 available:
+
+```sh
+lake exe cache get
+bash scripts/verify.sh
+python -m pip install -r requirements.txt
+python examples.py
+```
+
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. A clean CI run must still be confirmed.
+
+## Publication status
+
+Private draft. Public release and official prize submission require Yuqi's explicit approval. No award is claimed. Licensing for eventual public distribution remains a decision for the owner.
