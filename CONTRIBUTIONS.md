@@ -1,0 +1,7 @@
+# Contributions and disclosure
+
+- Yuqi Meng initiated the research project, selected the prize objective and requested an engineering-oriented research contribution and verified mathematical development.
+- ChatGPT proposed the two-scale interpretation and threshold, drafted and implemented the Lean proofs, ran the local checks, developed the numerical case studies, and drafted the exposition and reproducibility files.
+- Yuqi's independent mathematical review, edits and final approval are pending. Authorship and contribution statements should be updated to reflect actual work before publication.
+
+The external BSD theorem and proof are attributed to the original authors. No external proof is claimed as our own. The project does not claim novelty for the general doubling-ratio or interval-separation methods. Any eventual submission should explicitly disclose AI assistance and cite relevant earlier work.
