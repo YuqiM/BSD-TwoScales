@@ -1,7 +1,7 @@
 # When doubling looks like sixteen
 ## What a measurement can tell us about rational points
 
-Private review draft · JSP-000003 · 29 December 2026  
+Edition 1.0 · JSP-000003 · 29 December 2026  
 Project initiated by Yuqi Meng · AI-assisted research and writing · [Contribution record](CONTRIBUTIONS.md)
 
 Take two readings of a function a millionth and two millionths of a unit from zero. The second reading is almost exactly sixteen times the first. A fourth power would do that. Have we found a zero of order four?

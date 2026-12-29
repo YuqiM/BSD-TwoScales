@@ -1,6 +1,6 @@
 # Can two measurements reveal the rank of an elliptic curve?
 
-Private exposition draft · JSP-000003 · 29 December 2026
+Exposition notes · JSP-000003 · 29 December 2026
 
 Imagine two instruments. One measures a value of 0.25415 and then 0.25446 as you double the distance from a reference point. The other measures 0.00030619 and then 0.00061274. The second signal nearly doubles. The first barely changes. Why would this tell us anything about rational solutions to a cubic equation?
 

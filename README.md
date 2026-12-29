@@ -1,6 +1,6 @@
 # BSD TwoScales
 
-**When doubling looks like sixteen** · JSP-000003 · Exposition · Release candidate 1
+**When doubling looks like sixteen** · JSP-000003 · Exposition · Edition 1.0 (RC1 media)
 
 [Read the illustrated essay](media/rc1/TwoScales-Essay-RC1.pdf) · [Watch the 2:51 film](media/rc1/TwoScales-Film.mp4) · [Read the transcript](media/TRANSCRIPT.md) · [Review the entry](SUBMISSION.md)
 
@@ -36,7 +36,7 @@ The verification script treats warnings as failures and checks each public theor
 
 ## Publication status
 
-Private draft. Public release and official prize submission require Yuqi's explicit approval. No award is claimed. Licensing for eventual public distribution remains a decision for the owner.
+Yuqi Meng authorized publication and submission to MathDB for the JSP-000003 Exposition category on 29 December 2026. The [contribution record](CONTRIBUTIONS.md) details the use of AI, including synthetic narration. No separate reuse license has been added. This release does not establish committee selection or an award.
 
 ## Independent analytic-order checks
 
@@ -49,7 +49,7 @@ diff -u symbols.txt /tmp/bsd-symbols.txt
 python intervals.py
 ```
 
-See [interval results](intervals.txt). The 73 audited Lean statements include the explicit point-count series and their disk estimates. The first three worked analytic-order deductions
+See [interval results](intervals.txt). The 73 base Lean statements include the explicit point-count series and their disk estimates. The first three worked analytic-order deductions
 also rely on mathematical background and separate PARI/GP and Arb calculations.
 See the verification boundary in the exposition.
 
@@ -69,4 +69,4 @@ python fourth.py < /tmp/bsd-higher.txt
 
 ## Illustrated exposition
 
-See [the essay and film sources](media/README.md) and [video transcript](media/TRANSCRIPT.md). The draft explicitly separates computations, formal implications and the external rank result.
+See [the essay and film sources](media/README.md) and [video transcript](media/TRANSCRIPT.md). The exposition explicitly separates computations, formal implications and the external rank result.

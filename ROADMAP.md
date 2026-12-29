@@ -10,9 +10,9 @@
 - [x] Expand the algebraic and analytic background and explain the external rank proof and leading coefficient strategy with precise sources.
 - [ ] Certify finite-sum rounding and Taylor errors for representative curves. Clarify how rank-dependent hypotheses can be supplied without circularity.
 - [ ] Confirm MathDB's adoption of the external complete Lean verification and current award availability.
-- [ ] Review all claims, attribution, license and authorship with Yuqi.
-- [ ] Obtain explicit approval before public release.
-- [ ] Obtain explicit approval before any MathDB prize submission.
+- [ ] Obtain an independent mathematical review of the exposition.
+- [x] Obtain explicit approval before public release.
+- [x] Obtain explicit approval before any MathDB prize submission.
 
 The supporting theorems are not the prize's complete Lean formalization of BSD. No automatic qualification or award is asserted.
 
@@ -53,4 +53,4 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 
 - [x] Prove parity descent from four supplied homomorphisms and injectivity of doubling.
 - [x] Render the illustrated essay and narrated film with captions and a descriptive transcript.
-- [ ] Record the final release and submission decisions in accordance with [the release checklist](SUBMISSION.md).
+- [x] Record the final release and submission decisions in accordance with [the release checklist](SUBMISSION.md).

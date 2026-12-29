@@ -1,8 +1,10 @@
 # JSP-000003 · Exposition review record
 
-**No submission or award claim has been made by this project.**
-Release candidate 1 was prepared on 29 December 2026. This is not a public
-priority date. Publication and MathDB submission need Yuqi Meng’s approval.
+Yuqi Meng authorized public release and MathDB submission on 29 December 2026.
+The fixed edition retains the original RC1 identifiers in the media and their
+[checksums](media/rc1/SHA256SUMS). The edition date is distinct from the actual
+public release time. The GitHub release records the latter. This document
+describes the entry and does not serve as a submission receipt or award claim.
 
 ## Material for the MathDB entry
 
@@ -29,41 +31,16 @@ in Arb. This is an exposition submission only.
 - [Proof revision](https://github.com/YuqiM/BSD-TwoScales/tree/c53b0fa4e4583c2b127b7a14c5a8515a116e5a54)
   and [file checksums](media/rc1/SHA256SUMS)
 
-## Review and release sequence
+## Review and prize process
 
-1. Verify the examples and limits in the essay against the fixed sources.
-   Ask a specialist to check the proof sketch and an unfamiliar reader to
-   explain why the fourth coefficient alone cannot settle the order. Record
-   actual feedback before describing the work as independently reviewed.
-2. Confirm the contributor statement, permissions to publish the assets and
-   intended license. Inspect the full Git history, author metadata, branches,
-   issues and Actions logs for private information before changing visibility.
-   Check the release revision’s tests and the hashes of the files to be posted.
-3. Check the [pilot register](https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md)
-   again. An empty row only means no public record. If an exposition candidate
-   or award appears, check the procedure before attempting a new claim.
-4. After explicit publication approval, release the exact reviewed version.
-   Record the 40-character package commit, tag, actual public UTC time and
-   stable public links. Verify the links anonymously. The proof revision above
-   identifies the mathematical code and is distinct from the media revision.
-5. After explicit submission approval, use the
-   [official MathDB BSD page](https://mathdb.com/p/315850/birch-and-swinnerton-dyer-conjecture).
-   Select Exposition where available and provide the title, contributors,
-   disclosures, source citations, publication date, fixed version, public
-   links and both media files. Save the actual receipt and entry URL.
-6. Follow the [MathDB pilot procedure](https://github.com/TheJustinSunPrize/awards/blob/main/docs/award-process-mathdb.md).
-   MathDB reviews the material and the committee selects the first satisfactory
-   exposition. MathDB handles the qualifying claim issue. Avoid duplicate
-   claims. If the submission interface is unclear, ask the official prize
-   team for procedural guidance. Never put identity or payment details in
-   public files.
-7. If listed as a candidate, retain the public start time and follow the
-   14-day review. Respond to official confirmation requests privately.
-   Announcement and payment depend on the prize team confirming full Lean
-   verification of the original problem, including any adopted external
-   verification, and satisfying the other award conditions. Check the
-   [candidate register](https://github.com/TheJustinSunPrize/awards/tree/main/candidates)
-   and [official announcements](https://www.hejustinsun.com/prize/announcements).
+The [official BSD page](https://mathdb.com/p/315850/birch-and-swinnerton-dyer-conjecture)
+is listed in the [prize pilot](https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md).
+The entry is for Exposition only. Publication does not imply acceptance.
+Under the [pilot procedure](https://github.com/TheJustinSunPrize/awards/blob/main/docs/award-process-mathdb.md),
+MathDB reviews content and the committee selects the first satisfactory exposition.
+The 14-day public review starts with candidate listing. Announcement and payment
+require verification of a complete Lean formalization of the original problem
+and fulfillment of the remaining prize conditions.
 
 ## Open research separate from release
 

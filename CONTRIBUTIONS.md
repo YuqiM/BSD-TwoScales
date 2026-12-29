@@ -1,21 +1,11 @@
 # Contributions and disclosure
 
-- Yuqi Meng initiated the research project, selected the prize objective and requested an engineering-oriented research contribution and verified mathematical development.
-- ChatGPT proposed the two-scale interpretation and threshold, drafted and implemented the Lean proofs, ran the local checks, developed the numerical case studies, and drafted the exposition and reproducibility files.
-- Yuqi's independent mathematical review, edits and final approval are pending. Authorship and contribution statements should be updated to reflect actual work before publication.
+**Yuqi Meng** initiated BSD-TwoScales, chose the prize objective, requested an engineering perspective and a reproducible mathematical development, and authorized publication and submission under Exposition on 29 December 2026.
 
-The external BSD theorem and proof are attributed to the original authors. No external proof is claimed as our own. The project does not claim novelty for the general doubling-ratio or interval-separation methods. Any eventual submission should explicitly disclose AI assistance and cite relevant earlier work.
+**ChatGPT** proposed the measurement interpretation and the threshold, drafted the essay, manuscript and script, created the illustrations and film with synthetic narration, wrote the Lean proofs and numerical programs, and performed the reported checks. This included the four-point parity descent, the three-sample example and the interactive experiment. The work is AI-assisted throughout. No independent human mathematical review of this package is claimed.
 
-ChatGPT also implemented the subsequent generalizations, numerical enclosure tests and modular-symbol examples. Independent human review remains pending.
+## Scope and credit
 
-ChatGPT developed the higher-order examples, reduction tests, three-sample check, interactive model and accompanying Lean lemmas and notes. These await independent human review.
+The rank argument and leading-coefficient result belong to the authors of the [cited external manuscripts](REFERENCES.md). Their proofs were consulted and have not been independently verified in this project. The project claims no original solution of BSD, no complete Lean formalization of BSD and no priority for the general doubling-ratio or interval-separation methods.
 
-ChatGPT drafted the external proof guide, Cauchy estimates, exact sample counterexample and bounded quotient criterion. The external proofs were consulted as sources and were not reverified in this project.
-
-ChatGPT prepared MANUSCRIPT.md, formalized the shifted integral, series and conductor bounds, and developed the finite-set ambiguity and conditional separation arguments. Yuqi Meng has not yet approved the draft for publication.
-
-ChatGPT implemented the explicit point-count series, the kernel regularity and tail proofs, the rational interval implication, and the Python comparison against PARI/GP. These checks are part of the AI-assisted work. Independent human review remains outstanding.
-
-ChatGPT developed the numerical reduction, generated and tested the tables, proved the shared rate bound, and prepared the illustrated review essay and video with synthetic narration and captions. Independent mathematical and editorial review is pending.
-
-ChatGPT formalized the parity descent from the four given rows and the hypothesis on multiplication by two. The new film includes a worked row calculation. The public bio is separate from project attribution.
+The [verification record](CERTIFICATION.md) identifies numerical and mathematical inputs outside the local Lean audit. The external verification reports concern the cited work. They do not constitute an endorsement of this exposition.
