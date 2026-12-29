@@ -16,3 +16,7 @@ These references support the background and numerical comparison. The local Lean
 The official pilot requires content review and committee selection for an exposition. Payment additionally requires verification of the complete original problem. Our private timestamp does not establish public priority.
 
 - LMFDB 389.a1, rank two and normalized special value https://www.lmfdb.org/EllipticCurve/Q/389/a/1
+
+- [PARI modular symbols](https://pari.math.u-bordeaux.fr/dochtml/html/Modular_symbols.html), especially msfromell and mseval. The path orientation only affects the sign here.
+- [Python-FLINT Arb documentation](https://python-flint.readthedocs.io/en/stable/arb.html), including gamma_upper and interval comparisons.
+- [Mathlib Schwarz lemma](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Schwarz.lean).

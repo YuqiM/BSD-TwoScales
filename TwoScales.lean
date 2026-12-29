@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -340,6 +341,74 @@ theorem robust_order {k C M h σ e x y u v : ℝ} (r : ℕ)
   intro s
   exact ⟨fun hs => unique_at hk he ht hs fit, fun eq => eq.symm ▸ fit⟩
 
+/-- Turn an absolute discrepancy bound into a fractional one, using only
+the observed value in the budget test. -/
+theorem observed_budget {x a d e : ℝ} (he : 0 ≤ e)
+    (h : |x-a| ≤ d) (budget : (1+e)*d ≤ e*x) :
+    (1-e)*a ≤ x ∧ x ≤ (1+e)*a := by
+  rw [abs_le] at h
+  have u := mul_le_mul_of_nonneg_left h.2 he
+  constructor <;> linarith
+
+/-- The two ideal readings need a common power law, but the error
+tests do not involve its order or its coefficient. -/
+theorem observed_identification {k e x y a d f : ℝ} {r : ℕ}
+    (hk : 1 < k) (he : 0 ≤ e) (ht : e < tolerance k) (ha : 0 < a)
+    (hx : |x-a| ≤ d) (hy : |y-k^r*a| ≤ f)
+    (bx : (1+e)*d ≤ e*x) (byy : (1+e)*f ≤ e*y) :
+    ∀ s : ℕ, FitsAt k e x y s ↔ s = r := by
+  obtain ⟨u,v⟩ := observed_budget he hx bx
+  obtain ⟨p,q⟩ := observed_budget he hy byy
+  have fit : FitsAt k e x y r := ⟨a,ha,u,v,by rwa [mul_assoc],by rwa [mul_assoc]⟩
+  intro s
+  exact ⟨fun hs => unique_at hk he ht hs fit, fun h => h.symm ▸ fit⟩
+
+/-- Pairwise consistency of closed amplitude intervals is sufficient
+for one common amplitude, even for an arbitrary nonempty index type. -/
+theorem common_amplitude {ι : Type} [Nonempty ι] (lo hi : ι → ℝ) :
+    (∃ a, ∀ i, lo i ≤ a ∧ a ≤ hi i) ↔ ∀ i j, lo i ≤ hi j := by
+  constructor
+  · rintro ⟨a,h⟩ i j
+    exact (h i).1.trans (h j).2
+  · intro h
+    obtain ⟨j⟩ := ‹Nonempty ι›
+    have hb : BddAbove (Set.range lo) := ⟨hi j, by rintro _ ⟨i,rfl⟩; exact h i j⟩
+    exact ⟨sSup (Set.range lo), fun i => ⟨le_csSup hb (Set.mem_range_self i),
+      csSup_le (Set.range_nonempty lo) (by rintro _ ⟨l,rfl⟩; exact h l i)⟩⟩
+
+/-- Model-free exclusion conditional on a holomorphic disk bound.
+If f is too large at one point it cannot vanish to order ≥ n+1. -/
+theorem exclude_higher {f : ℂ → ℂ} {c z : ℂ} {R B : ℝ} {n : ℕ}
+    (hd : DifferentiableOn ℂ f (Metric.ball c R))
+    (bound : Set.MapsTo f (Metric.ball c R) (Metric.closedBall 0 B))
+    (hz : z ∈ Metric.ball c R) (large : B * (‖z-c‖/R)^(n+1) < ‖f z‖) :
+    ¬ (f c = 0 ∧ (f · - f c) =o[𝓝 c] (fun w ↦ ‖w-c‖^n)) := by
+  rintro ⟨zero,small⟩
+  have b := Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO hd (by rw [zero]; exact bound) small hz
+  rw [zero, dist_zero_right, dist_eq_norm_sub] at b
+  exact large.not_ge b
+
+/-- At fixed h put a=M*h/C, t=√k. The slack is
+(t-1)/(t+1)-a*t² minus a constant independent of t. -/
+theorem best_spacing {a t u : ℝ} (ht : 1 < t) (hu : 1 < u)
+    (stationary : a*t*(t+1)^2 = 1) :
+    (u-1)/(u+1)-a*u^2 ≤ (t-1)/(t+1)-a*t^2 := by
+  have tp : 0 < t := by linarith
+  have up : 0 < u := by linarith
+  have eq : a = 1/(t*(t+1)^2) := (eq_div_iff (by positivity)).mpr (by linarith)
+  rw [eq]
+  field_simp
+  nlinarith only [mul_nonneg (sq_nonneg (u-t)) (show 0 ≤ u+2*t+1 by linarith)]
+
+/-- Portable interval division check. A ratio lies inside [l,u]
+whenever its numerator and positive denominator pass two cross-products. -/
+theorem ratio_enclosure {x y xl xu yl yu l u : ℝ} (hx : 0 < xl)
+    (xx : xl ≤ x ∧ x ≤ xu) (yy : yl ≤ y ∧ y ≤ yu) (hl : 0 ≤ l) (hu : 0 ≤ u)
+    (low : l*xu ≤ yl) (high : yu ≤ u*xl) : l ≤ y/x ∧ y/x ≤ u := by
+  have hp := hx.trans_le xx.1
+  exact ⟨(le_div_iff₀ hp).mpr ((mul_le_mul_of_nonneg_left xx.2 hl).trans (low.trans yy.1)),
+    (div_le_iff₀ hp).mpr (yy.2.trans (high.trans (mul_le_mul_of_nonneg_left xx.1 hu)))⟩
+
 end TwoScales
 
 #print axioms TwoScales.doubling
@@ -358,3 +427,9 @@ end TwoScales
 #print axioms TwoScales.noise_fit
 #print axioms TwoScales.optimal_step
 #print axioms TwoScales.robust_order
+#print axioms TwoScales.observed_budget
+#print axioms TwoScales.observed_identification
+#print axioms TwoScales.common_amplitude
+#print axioms TwoScales.exclude_higher
+#print axioms TwoScales.best_spacing
+#print axioms TwoScales.ratio_enclosure

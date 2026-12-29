@@ -216,3 +216,98 @@ is about twelve orders of magnitude smaller than the smallest tabulated
 rank-two inner value. Finite-sum rounding, cancellation and deviation from
 the leading monomial still need their own bounds. These estimates alone
 do not certify the observed order.
+
+## Can we rule out a higher order without knowing the answer?
+
+Two readings alone leave an important ambiguity. With no control on the
+remainder, a polynomial can interpolate any two readings and have any
+prescribed nonnegative order at zero. Here is one way to supply extra
+information for the three examples. It uses a central modular symbol,
+the sign in the functional equation and a bound on a whole complex disk.
+It makes no use of the algebraic rank or BSD.
+
+Let $G(z)=c^{-(1+z)}\Gamma(1+z)L(E,1+z)$, where $c=2\pi/\sqrt N$.
+The additional factors are analytic and nonzero near zero. Thus G has the
+same order there as the L-function at one. The functional equation gives
+$G(-z)=wG(z)$. A nonzero Taylor coefficient of degree j therefore requires
+$(-1)^j=w$. In particular, an even function can have order zero, two,
+four or higher. Parity alone cannot tell which.
+
+The plus modular symbol on the path from zero to infinity evaluates,
+up to orientation, to the central L-value divided by a positive period.
+We need only its exact vanishing. PARI/GP returns a nonzero rational
+for 11.a1 and zero for the other two curves. For 389.a1, this removes
+order zero. Its positive sign then leaves two as the smallest possibility.
+
+### One value can eliminate infinitely many higher orders
+
+On the open disk $|z|<1$, the real parts of $1+z$ and $1-z$ lie between
+zero and two. The integral estimate above applies to both kernels by
+taking absolute values inside the integral. With $a=3/10<c$ for all
+three conductors and $q=1/(1+a)=10/13>e^{-c}$ we obtain
+
+$$|G(z)|\le 2\sum_{n\ge1}q^n(n/a+1/a^2)
+=2\left[\frac{q}{a(1-q)^2}+\frac{q}{a^2(1-q)}\right]<200.$$
+
+This summable bound also gives locally uniform convergence. The factor
+72 from the earlier estimate is unnecessary since we work directly
+with the completed function. If G vanishes to order at least m, divide
+by $z^m$, remove the singularity, and apply the maximum modulus principle
+on a circle of radius ρ between h and one. Letting ρ increase to one
+gives $|G(h)|\le 200h^m$. The Lean lemma exclude_higher formalizes
+the contrapositive using Mathlib's Schwarz lemma.
+
+Starting at h=0.1 and shrinking by factors of ten, the script stops at
+the first strict separation from the ceiling for the next possible
+order. It returns inconclusive if none succeeds. The following values
+are rounded for display. The comparisons use enclosing balls.
+
+| Curve | Sign | Central symbol zero? | h | Lower bound on absolute completed value | Ceiling for next order | Analytic order |
+|---|---:|---|---:|---:|---:|---:|
+| 11.a1 | +1 | No | — | — | — | 0 |
+| 37.a1 | −1 | Yes | 0.01 | 0.00296 | 0.0002 | 1 |
+| 389.a1 | +1 | Yes | 0.1 | 0.02393 | 0.02 | 2 |
+
+For example, if 389.a1 had order four or greater, its completed value at
+0.1 could be at most 0.02 in magnitude. The enclosure lies strictly above
+that. This leaves order two. The doubling ratio near four now has an
+independent explanation. The nonvanishing of a computed floating-point
+central value was never used as a test for an exact zero.
+
+### Verification boundary
+
+The order argument assumes the standard weight-two modular form
+representation, functional equation, and modular-symbol identity.
+PARI/GP supplies the conductor, sign and central symbol. Arb encloses
+the finite sums at 256-bit working precision and we add the rational
+omitted-tail bound before division. The resulting ratios enclose the
+true ratios under those inputs. The comparisons do not use the reference
+ranks in examples.py. The arithmetic inputs, disk estimate and software
+calculations are outside Lean. This argument does not derive the
+Mordell–Weil ranks or prove the general BSD formula. Curves vanishing
+above the parity-based minimum may give inconclusive results.
+
+## Designing an experiment without a known rank
+
+For a reading x and unknown ideal a, a certified absolute bound
+$|x-a|\le d$ implies relative error at most e whenever
+$(1+e)d\le ex$ and $a>0$. Indeed $a\ge x-d$, hence $ea\ge d$.
+Apply this separately to both readings. The resulting tests use
+observable quantities. The bounds must cover departure from the
+monomial as well as numerical error. Ball arithmetic alone only covers
+the numerical part. For several readings at positive scales $k_i$,
+a proposed order s gives the amplitude intervals
+$[x_i/((1+e)k_i^s),x_i/((1-e)k_i^s)]$ for positive readings and
+$0\le e<1$. The common_amplitude theorem says a single amplitude
+exists exactly when each lower endpoint is at most every upper endpoint.
+
+For fixed h, maximize the difference between the allowed relative error
+and the conservative error bound. Write $t=\sqrt{k}$ and $a=Mh/C$.
+Dropping the constant noise term leaves $(t-1)/(t+1)-at^2$.
+For $0<a<1/4$, the equation $at(t+1)^2=1$ has exactly one solution
+above one by continuity and strict increase. The Lean theorem
+best_spacing verifies global optimality given this equation. If
+$a\ge1/4$ the derivative is negative for t>1. For a=0 the slack
+increases with t. In practice the sampled region must remain inside
+the domain of the error estimate. This optimizes spacing at fixed h,
+not a joint optimization of both parameters.

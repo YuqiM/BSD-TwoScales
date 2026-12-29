@@ -23,3 +23,10 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 - [x] Compare 389.a1 against 11.a1 to separate orders of the same parity.
 - [ ] Obtain independently certified numerical intervals before using finite samples to certify an order.
 - [x] Bound the omitted Mellin tails analytically and compute rational bounds for all three curves.
+
+## Independent order tests
+
+- [x] Compute ball enclosures including tail and rounding errors for three example curves.
+- [x] Use central modular symbols, parity and a disk bound to separate orders 0, 1 and 2 without supplying reference ranks.
+- [x] Prove the general Schwarz exclusion step, multiscale consistency and fixed-step spacing criterion.
+- [ ] Extend the discussion to inconclusive cases of higher order. Separate external computations from formal theorems throughout.

@@ -32,3 +32,19 @@ The verification script treats warnings as failures and checks each public theor
 ## Publication status
 
 Private draft. Public release and official prize submission require Yuqi's explicit approval. No award is claimed. Licensing for eventual public distribution remains a decision for the owner.
+
+## Independent analytic-order checks
+
+Run these additional commands with PARI/GP installed (locally tested with
+2.17.2). The interval script reads the committed symbols after the comparison.
+
+```sh
+gp -fq -s 128M symbols.gp > /tmp/bsd-symbols.txt
+diff -u symbols.txt /tmp/bsd-symbols.txt
+python intervals.py
+```
+
+See [interval results](intervals.txt). The 21 Lean statements cover general
+bounds and consistency tests. The three worked analytic-order deductions
+also rely on mathematical background and separate PARI/GP and Arb calculations.
+See the verification boundary in the exposition.

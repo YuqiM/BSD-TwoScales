@@ -23,3 +23,10 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python examples.py
+      - name: Check central symbols and interval enclosures
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y pari-gp
+          gp -fq -s 128M symbols.gp > "$RUNNER_TEMP/symbols.txt"
+          diff -u symbols.txt "$RUNNER_TEMP/symbols.txt"
+          python intervals.py

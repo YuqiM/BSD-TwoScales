@@ -7,12 +7,12 @@ import re
 from pathlib import Path
 expected = {"doubling", "unique", "sharp", "coefficient", "eventually_fits",
             "eventual_identification", "ambiguous", "finite_step_fits",
-            "finite_step_identification","ratio_limit","unique_at","sharp_at","noise_fit","optimal_step","robust_order"}
+            "finite_step_identification","ratio_limit","unique_at","sharp_at","noise_fit","optimal_step","robust_order","observed_budget","observed_identification","common_amplitude","exclude_higher","best_spacing","ratio_enclosure"}
 text = Path("/tmp/two-scales-axioms.txt").read_text()
 seen = set()
 for theorem, axioms in re.findall(r"'TwoScales\.(\w+)' depends on axioms: \[([^\]]*)\]", text):
     assert set(axioms.split(", ")) == {"propext", "Classical.choice", "Quot.sound"}, (theorem, axioms)
     seen.add(theorem)
 assert seen == expected, seen
-print("All fifteen public theorem axiom audits passed.")
+print("All 21 public theorem axiom audits passed.")
 PY
