@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -550,6 +551,84 @@ theorem three_sample_alias {h : ℝ} (hh : 0 < h) :
   dsimp only
   simp [hh.ne']
 
+theorem real_taylor {F : ℂ → ℂ} {t : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1)) (ht : |t| < 1) :
+    HasSum (fun n => coeffRe F n * t^n) (F t).re := by
+  have hz : (t : ℂ) ∈ Metric.ball (0 : ℂ) 1 := by simpa using ht
+  have H := Complex.hasSum_re (Complex.hasSum_taylorSeries_on_ball hf.differentiableOn hz)
+  convert H using 1
+  funext n
+  simp only [coeffRe, smul_eq_mul, sub_zero, ← Complex.ofReal_natCast,
+    ← Complex.ofReal_inv, ← Complex.ofReal_pow, Complex.re_ofReal_mul]
+  ring
+
+theorem even_series {F : ℂ → ℂ} {t : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1)) (ht : |t| < 1)
+    (he : F (-(t : ℂ)) = F t) :
+    HasSum (fun n : ℕ => coeffRe F (0+2*n) * (t^2)^n) (F t).re := by
+  have hm := real_taylor hf (show |-t| < 1 by rwa [abs_neg])
+  rw [Complex.ofReal_neg, he] at hm
+  have H := ((real_taylor hf ht).add hm).div_const 2
+  rw [show ((F t).re + (F t).re)/2 = (F t).re by ring] at H
+  have inj : Function.Injective (fun n : ℕ => 2*n) := by intro i j h; dsimp at h; omega
+  have sub := (inj.hasSum_iff (f := fun n => (coeffRe F n * t^n +
+    coeffRe F n * (-t)^n)/2) (by
+      intro n hn
+      rcases Nat.even_or_odd n with ⟨k,hk⟩ | ho
+      · exact (hn ⟨k, by dsimp; omega⟩).elim
+      · rw [ho.neg_pow]; ring)).mpr H
+  convert sub using 1
+  funext n
+  simp only [Function.comp_apply, zero_add, pow_mul, neg_sq]
+  ring
+
+theorem even_normalized {F : ℂ → ℂ} {t : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1)) (ht : |t| < 1) (hp : 0 < t)
+    (he : F (-(t : ℂ)) = F t) (hc : F 0 = 0) :
+    HasSum (fun n : ℕ => coeffRe F (2+2*n) * (t^2)^n) ((F t).re / t^2) := by
+  have H := ((hasSum_nat_add_iff' 1).mpr (even_series hf ht he)).div_const (t^2)
+  have h0 : coeffRe F 0 = 0 := by simp [coeffRe, hc]
+  simp only [Finset.sum_range_one, mul_zero, zero_add, h0, zero_mul, sub_zero] at H
+  convert H using 1
+  funext n
+  rw [show 2*(n+1) = 2+2*n by omega, pow_succ (t^2) n]
+  field_simp
+
+theorem odd_normalized {F : ℂ → ℂ} {t : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1)) (ht : |t| < 1) (hp : 0 < t)
+    (he : F (-(t : ℂ)) = -F t) :
+    HasSum (fun n : ℕ => coeffRe F (1+2*n) * (t^2)^n) ((F t).re / t) := by
+  have hm := real_taylor hf (show |-t| < 1 by rwa [abs_neg])
+  rw [Complex.ofReal_neg, he, Complex.neg_re] at hm
+  have H := ((real_taylor hf ht).sub hm).div_const (2*t)
+  rw [show ((F t).re - -(F t).re)/(2*t) = (F t).re/t by ring] at H
+  have inj : Function.Injective (fun n : ℕ => 1+2*n) := by intro i j h; dsimp at h; omega
+  have sub := (inj.hasSum_iff (f := fun n => (coeffRe F n * t^n -
+    coeffRe F n * (-t)^n)/(2*t)) (by
+      intro n hn
+      rcases Nat.even_or_odd n with ev | ⟨k,hk⟩
+      · rw [ev.neg_pow]; ring
+      · exact (hn ⟨k, by dsimp; omega⟩).elim)).mpr H
+  convert sub using 1
+  funext n
+  simp only [Function.comp_apply, pow_add, pow_one, pow_mul, neg_sq]
+  field_simp
+  ring
+
+theorem analytic_fourth {F : ℂ → ℂ} {B h : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1))
+    (hb : ∀ z ∈ Metric.sphere (0 : ℂ) 1, ‖F z‖ ≤ B)
+    (he : ∀ z, F (-z) = F z) (hh : 0 < h) (hlt : 3*h < 1) :
+    let R := fun t : ℝ => B*t^6/(1-t^2)
+    let g := fun t : ℝ => (F t).re
+    |(5*g h-8*g (2*h)+3*g (3*h))/(120*h^4)-coeffRe F 4| ≤
+      (5*R h+8*R (2*h)+3*R (3*h))/(120*h^4) := by
+  have aux (t : ℝ) (ht : 0 ≤ t) (hs : t < 1) :=
+    cauchy_even hf hb ht hs (even_series hf (by rwa [abs_of_nonneg ht]) (he t))
+  exact fourth_interval hh (aux h hh.le (by linarith))
+    (aux (2*h) (by linarith) (by linarith)) (aux (3*h) (by linarith) hlt)
+
+
 end TwoScales
 
 #print axioms TwoScales.doubling
@@ -586,3 +665,8 @@ end TwoScales
 #print axioms TwoScales.cauchy_even
 #print axioms TwoScales.bounded_fourth_zero
 #print axioms TwoScales.three_sample_alias
+#print axioms TwoScales.real_taylor
+#print axioms TwoScales.even_series
+#print axioms TwoScales.even_normalized
+#print axioms TwoScales.odd_normalized
+#print axioms TwoScales.analytic_fourth

@@ -80,5 +80,75 @@ Both estimators share PARI Fourier coefficients and the same 320-bit Arb
 Mellin evaluation with a rational tail bound. The cross-check tests the
 extraction formula only. Lean verifies the stated algebraic error
 implications, kernel majorant under hypotheses, disk constant simplification,
-Schwarz exclusion and rank logic. The Mellin identity, summation, Cauchy
-estimate, arithmetic inputs and numerical runs remain outside that audit.
+Schwarz exclusion and rank logic. The Mellin identity, its summation,
+arithmetic inputs and numerical runs remain outside that audit.
+
+## What Lean now supplies
+
+For a function holomorphic on the open unit disk and continuous on its
+closure, assume the boundary norm is at most B. In the completed example
+the same integral majorant works on the boundary since the kernel bound
+allows both endpoints of the real-part interval. Alternatively use
+continuity and radial limits of the interior bound.
+
+The Lean definition coeffRe takes the real part of the k-th derivative at
+zero divided by k factorial. The theorem cauchy_coeff applies Mathlib's
+Cauchy estimate. Given a series for the normalized real observation with
+these coefficients of index d+2n, cauchy_tail removes m terms and bounds
+the rest by $B(t^2)^m/(1-t^2)$ for $0\le t<1$. The theorem cauchy_two
+feeds m = 2 directly into parity_intervals. With d = 0, cauchy_even
+supplies the m = 3 remainder used at each input to fourth_interval.
+The theorem real_taylor takes real parts in Mathlib’s complex Taylor series.
+Adding the expansions at t and −t gives even_series. Subtracting instead
+selects the odd terms. The results even_normalized and odd_normalized
+provide the series inputs to cauchy_two. For d = 2 we use G(0) = 0.
+Finally analytic_fourth derives the three-sample error bound from even
+symmetry, the disk hypotheses and 0 < h < 1/3. It needs neither a
+series assumption nor central vanishing.
+
+## The exact-zero question
+
+Even exact measurements at h, 2h, 3h cannot determine the order among
+all even analytic functions. Take
+
+$$P(t)=(t^2-h^2)(t^2-4h^2)(t^2-9h^2).$$
+
+The Lean lemma three_sample_alias verifies the three zeros and the nonzero
+constant for positive h. Thus $t^4$ and $t^4+εt^2P(t)$ agree at all
+three samples. The second has quadratic coefficient $-36εh^6$.
+Choosing ε sufficiently small also respects any common unit disk bound
+strictly above one, by the triangle inequality. These polynomials are
+a test of the measurement argument, not examples of elliptic L-functions.
+
+A sufficient extra hypothesis is a uniform bound on $|G(t)/t^4|$ for
+all sufficiently small positive t. Then $|G(t)/t^2|\le Mt^2$ forces the
+quadratic coefficient to vanish by bounded_fourth_zero. For an even
+analytic G with zero constant this bound is equivalent to the desired
+vanishing. Replacing the unknown coefficient with this hypothesis does
+not remove the need for an arithmetic proof.
+
+For 234446.a1, four independent points and Theorem 1.2 of the December 19
+rank paper directly force all coefficients of L below degree four to
+vanish. Multiplication by the analytic completion factor preserves this.
+This is precisely the external lower-bound direction. Reduction tests
+alone only show point independence. Parity permits both 2 and 4, and
+a positive fourth coefficient is compatible with both. No independent
+arithmetic certificate for the second derivative was obtained here.
+
+### Checking the inputs to the cited theorem
+
+For the integral models in independence.gp, the standard Weierstrass
+invariants $(b_2,b_4,b_6,b_8)$ are respectively $(0,-14,25,-49)$ and
+$(-3,-158,1156,-7108)$. Substitution into
+$-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6$ gives 5077 and 468892.
+These nonzero discriminants give elliptic curves over the rationals.
+The second discriminant is twice the conductor. They play different
+roles in the nonsingularity check and the completion factor.
+
+If a combination of the displayed points were torsion, multiplying by
+its positive order would give an integral relation. Independence therefore
+also holds modulo torsion, as required by Theorem 1.2. The analytic input
+is the continuation of the Hasse–Weil Euler product for that same model
+via modularity. The factor relating it to G at zero has value
+$\sqrt N/(2π)$, which is nonzero. These checks explain the mathematical
+application. The repository does not import the external Lean project.

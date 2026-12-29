@@ -9,3 +9,5 @@ The external BSD theorem and proof are attributed to the original authors. No ex
 ChatGPT also implemented the subsequent generalizations, numerical enclosure tests and modular-symbol examples. Independent human review remains pending.
 
 ChatGPT developed the higher-order examples, reduction tests, three-sample check, interactive model and accompanying Lean lemmas and notes. These await independent human review.
+
+ChatGPT drafted the external proof guide, Cauchy estimates, exact sample counterexample and bounded quotient criterion. The external proofs were consulted as sources and were not reverified in this project.

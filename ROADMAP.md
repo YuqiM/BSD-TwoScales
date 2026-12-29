@@ -7,7 +7,7 @@
 - [x] Confirm initial nine-theorem GitHub Actions verification.
 - [ ] Review literature on order estimation, Richardson extrapolation and worst-case relative measurement error.
 - [ ] Compare with competing MathDB BSD expositions and establish distinct educational value.
-- [ ] Expand the algebraic and analytic background and explain the actual published full proof with precise sources.
+- [x] Expand the algebraic and analytic background and explain the external rank proof and leading coefficient strategy with precise sources.
 - [ ] Certify finite-sum rounding and Taylor errors for representative curves. Clarify how rank-dependent hypotheses can be supplied without circularity.
 - [ ] Confirm MathDB's adoption of the external complete Lean verification and current award availability.
 - [ ] Review all claims, attribution, license and authorship with Yuqi.
@@ -32,5 +32,8 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 - [x] Extend the discussion to inconclusive cases of higher order. Separate external computations from formal theorems throughout.
 - [x] Check independent points by reduction and identify where RankBound enters.
 - [x] Cross-check degree four without assuming central vanishing.
-- [ ] Formalize Cauchy remainder bounds and connect them to the interval lemmas.
-- [ ] Review the external rank theorem and its hypotheses against the explicit curve models.
+- [x] Formalize Cauchy remainder bounds and connect them to the interval lemmas.
+- [x] Review the external rank theorem and its hypotheses against the explicit curve models.
+- [x] Derive the parity-restricted HasSum hypotheses directly from the Taylor expansion and functional equation.
+- [ ] Seek a curve-specific arithmetic certificate for the quadratic zero independent of the points-to-vanishing theorem. A bounded fourth-order quotient is equivalent here.
+- [ ] Instantiate the disk hypotheses for the particular completed functions inside Lean and verify the numerical inputs independently.

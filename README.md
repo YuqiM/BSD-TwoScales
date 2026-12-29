@@ -4,7 +4,7 @@ Private working research for a possible Justin Sun Prize exposition entry (JSP-0
 
 Order of vanishing of an analytic function can be interpreted as a two-scale measurement problem. Our Lean development establishes the limit of the doubling ratio, a sharp deterministic error threshold of 3 − 2√2, and conditional finite-step and extrapolation guarantees. Five elliptic curves illustrate the idea numerically.
 
-**Scope:** These are supporting results in real analysis and measurement uncertainty. They do not prove the Birch–Swinnerton-Dyer conjecture, certify an arbitrary curve's rank, or establish priority for an original solution. The full BSD verification is external. Research novelty and prize eligibility remain unconfirmed.
+**Scope:** These are supporting results in real and complex analysis and measurement uncertainty. They do not prove the Birch–Swinnerton-Dyer conjecture, certify an arbitrary curve's rank, or establish priority for an original solution. The full BSD verification is external. Research novelty and prize eligibility remain unconfirmed.
 
 ## Repository map
 
@@ -27,7 +27,7 @@ python -m pip install -r requirements.txt
 python examples.py
 ```
 
-The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. The original nine-theorem CI run passed. Check Actions for the latest expanded run.
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. The 27-theorem CI run passed. Check Actions for the latest expanded run.
 
 ## Publication status
 
@@ -44,7 +44,7 @@ diff -u symbols.txt /tmp/bsd-symbols.txt
 python intervals.py
 ```
 
-See [interval results](intervals.txt). The 27 Lean statements cover general
+See [interval results](intervals.txt). The 38 Lean statements cover general
 bounds and consistency tests. The first three worked analytic-order deductions
 also rely on mathematical background and separate PARI/GP and Arb calculations.
 See the verification boundary in the exposition.

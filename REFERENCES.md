@@ -27,3 +27,9 @@ The official pilot requires content review and committee selection for an exposi
 - [External weak BSD verification](https://math.mit.edu/~drew/openai-bsd/index.html). See HW.RankBound for the direction used, and distinguish it from the full leading-term formula.
 - Gross and Zagier, *Heegner points and derivatives of L-series* (1986), and Kolyvagin, *Euler systems* (1990), for the classical low-order background.
 - [Bober on analytic rank bounds](https://mathweb.ucsd.edu/~kedlaya/ants10/bober/paper.pdf) uses explicit formula techniques under hypotheses. Our educational focus is the distinction between a finite interval and an exact zero. No originality or performance comparison is claimed.
+
+## Proof guide sources
+
+- [OpenAI, rank equality over Q, December 19](https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026), introduction and Theorems 1.1–1.3.
+- [OpenAI, leading coefficient over Q, December 25](https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026), Theorem 1.1 and section 1.1. This argument uses the earlier rank result.
+- [Mathlib Cauchy estimate](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Liouville.lean).

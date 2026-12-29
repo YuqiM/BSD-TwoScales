@@ -16,7 +16,68 @@ $$F(h)=L(E,1+h)=h^r(C+o(1)).$$
 
 The refined formula identifies C with the product of the real period, regulator, Tamagawa numbers and order of the Tate–Shafarevich group, divided by the square of the torsion order. In particular it predicts a positive C. For r=0 we are measuring a value, for r=1 a derivative, and for r=2 half a second derivative. The exponent and the coefficient contain different information.
 
-This article takes the rank formula as an external result when interpreting the experiment. The Lean supplement proves the measurement statements for arbitrary real functions. It does not prove BSD or claim priority for its solution.
+This article takes the rank formula as an external result when interpreting the experiment. The Lean supplement proves the measurement statements under explicit real and complex analytic hypotheses. It does not prove BSD or claim priority for its solution.
+
+## Where the rank equality comes from
+
+A ratio can recover a Taylor exponent. Why should that exponent count
+independent rational points? This guide follows the December 19 rank
+paper, Theorems 1.1–1.3 and the introductory proof outline linked in
+[References](REFERENCES.md). The deep estimates and constructions here
+are external inputs.
+
+At a good prime put $A(p^j)=1+p^j-\#E(\mathbb F_{p^j})$. There are two
+ways to see the same number with its sign reversed.
+
+* Expand the logarithmic derivative of the Euler product where it
+  converges absolutely. The coefficient of $p^{-js}$ is
+  $-A(p^j)\log p$. Near the center a factor $(s-1)^r$ contributes
+  $r/(s-1)$ to the logarithmic derivative. An explicit formula relates
+  a suitably weighted average over prime powers to this multiplicity.
+* Intersect the diagonal on the product of the reduced curve with itself
+  with the graph of the j-th power of Frobenius. A point lies on both
+  exactly when Frobenius fixes it after j steps. Each intersection
+  contributes once. Removing the two fiber contributions subtracts
+  $1+p^j$, leaving $-A(p^j)$. Thus the same local counts enter geometry.
+
+**From points to vanishing.** Imagine imposing linear conditions on
+polynomials by requiring them to vanish at specified points. Translating
+those points changes the subspaces of allowed polynomials. The paper
+measures that change using heights and m independent rational directions.
+When conditions coincide after reduction, counting them separately
+overcounts constraints. A correction Q records local coincidences.
+In the paper's normalization the upper comparison gives m + Q, while
+an auxiliary construction with extra copies gives 2m from below, up
+to errors tending to zero. Uniform error control permits averaging.
+The limiting average of Q is at least m and the explicit formula
+identifies it with the analytic order. This proves the direction
+needed in our fourth-order example. A finite list of reductions by
+itself does not give this asymptotic estimate.
+
+**From vanishing to points.** The converse requires a construction.
+Vary vanishing conditions on pairs of variables and measure the resulting
+loss of dimension. Joint variations produce cross terms like the entries
+of a Gram matrix. The paper uses ranks of those matrices to obtain as many
+orthogonal translation directions as the analytic order, then recovers
+rational points from those directions. Orthogonality gives independence
+modulo torsion. The recovery step is essential. A vector in a real
+inner-product space need not be a point of the rational lattice.
+
+**From order to magnitude.** The December 25 paper on elliptic curves
+over the rationals uses rank equality and finiteness of the Tate–Shafarevich
+group. Compare a rank-r curve with twists of ranks zero and one.
+In the quotient
+
+$$\frac{L(E,s)L(T_0,s)^{r-1}}{L(T_1,s)^r}$$
+
+the numerator and denominator have the same order for $r\ge1$.
+For our rank-two example 389.a1 the twists are by −2 and −1 respectively.
+The limit is $L^*(E)L(T_0,1)/L'(T_1,1)^2$, where $L^*(E)=L''(E,1)/2$
+here. Cancellation alone gives no arithmetic value for this limit.
+The paper identifies it with a relative volume using exact higher-integer
+values. Our samples near one measure local scaling and quantify uncertainty
+in the coefficients.
+
 
 ## A ratio that removes the unknown coefficient
 
@@ -311,3 +372,19 @@ $a\ge1/4$ the derivative is negative for t>1. For a=0 the slack
 increases with t. In practice the sampled region must remain inside
 the domain of the error estimate. This optimizes spacing at fixed h,
 not a joint optimization of both parameters.
+
+## What can three exact measurements miss?
+
+Read the [higher-order examples and proof checks](HIGHER-ORDERS.md)
+alongside the [offline experiment](experiment.html). Compare 5077.a1
+and 234446.a1. The first can be settled by the classical low-order results
+and an upper bound. The second requires excluding a quadratic term.
+Even three exact measurements permit a polynomial perturbation that
+changes that term without changing any reading. Four independent points
+supply the missing evidence only when combined with the external theorem
+taking points to vanishing.
+
+The [reproduction guide](README.md) gives the Lean audit and the separate
+numerical checks. Compare the [axiom report](axioms.txt) with the actual
+hypotheses in each theorem. A clean axiom report cannot establish an
+assumption such as the disk bound for a particular completed function.
