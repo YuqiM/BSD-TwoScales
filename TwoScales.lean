@@ -181,7 +181,167 @@ theorem finite_step_identification {C M h e x y : ℝ} (r : ℕ)
   intro s
   exact ⟨fun hs => unique he ht hs fit, fun eq => eq.symm ▸ fit⟩
 
+theorem ratio_limit {k : ℝ} (hk : 1 < k) {F : ℝ → ℝ} {C : ℝ} (r : ℕ) (hc : C ≠ 0)
+    (lead : Tendsto (fun h => F h / h ^ r) (𝓝[>] 0) (𝓝 C)) :
+    Tendsto (fun h => F (k*h) / F h) (𝓝[>] 0) (𝓝 ((k:ℝ)^r)) := by
+  have kp : 0 < k := by linarith
+  have scale : Tendsto (fun h : ℝ => k*h) (𝓝[>] 0) (𝓝[>] 0) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · simpa using (tendsto_const_nhds (x := (k:ℝ))).mul
+        (tendsto_nhdsWithin_of_tendsto_nhds (s := Set.Ioi 0)
+          (tendsto_id (x := 𝓝 (0:ℝ))))
+    · filter_upwards [self_mem_nhdsWithin] with h hh
+      exact mul_pos kp (show 0 < h from hh)
+  have lim := (tendsto_const_nhds (x := (k:ℝ)^r)).mul ((lead.comp scale).div lead hc)
+  rw [div_self hc, mul_one] at lim
+  apply lim.congr'
+  filter_upwards [self_mem_nhdsWithin, lead.eventually_ne hc] with h hh hn
+  change 0 < h at hh
+  change F h / h ^ r ≠ 0 at hn
+  have hf : F h ≠ 0 := fun he => hn (by rw [he, zero_div])
+  change k^r * ((F (k*h) / (k*h)^r) / (F h / h^r)) = _
+  rw [mul_pow]
+  field_simp
+
+def FitsAt (k : ℝ) (e x y : ℝ) (r : ℕ) : Prop :=
+  ∃ A : ℝ, 0 < A ∧ (1-e)*A ≤ x ∧ x ≤ (1+e)*A ∧
+    (1-e)*k^r*A ≤ y ∧ y ≤ (1+e)*k^r*A
+
+private theorem apart {k : ℝ} (hk : 1 < k) {e x y : ℝ} {r s : ℕ} (he : 0 ≤ e) (hlt : e < 1)
+    (gap : (1+e)^2 < k*(1-e)^2) (hr : FitsAt k e x y r) (hs : FitsAt k e x y s)
+    (lt : r < s) : False := by
+  have kp : 0 < k := by linarith
+  obtain ⟨A,ha,la,_,_,ua⟩ := hr
+  obtain ⟨B,hb,_,ub,lb,_⟩ := hs
+  have m : (1-e)*A ≤ (1+e)*B := la.trans ub
+  have p : (k:ℝ)^r * k ≤ k^s := by
+    rw [← pow_succ]
+    exact pow_le_pow_right₀ (hk.le) lt
+  have q : (1-e)*(k^r*k)*B ≤ (1+e)*k^r*A :=
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left p (by linarith)) hb.le).trans
+      (lb.trans ua)
+  have d := mul_le_mul_of_nonneg_left m (show 0 ≤ k*(1-e)*k^r by
+    have : 0 < 1-e := by linarith
+    positivity)
+  have f := mul_le_mul_of_nonneg_left q (show 0 ≤ 1+e by linarith)
+  have g := mul_lt_mul_of_pos_right gap (show 0 < (k:ℝ)^r*A by positivity)
+  linarith only [d,f,g]
+
+noncomputable def tolerance (k : ℝ) := (Real.sqrt k - 1)/(Real.sqrt k + 1)
+
+private theorem boundary {k : ℝ} (hk : 1 < k) :
+    0 < tolerance k ∧ tolerance k < 1 ∧
+    1 + tolerance k = Real.sqrt k * (1 - tolerance k) := by
+  have hs : 1 < Real.sqrt k := by
+    nlinarith [Real.sq_sqrt (show 0 ≤ k by linarith), Real.sqrt_nonneg k]
+  have hp : 0 < Real.sqrt k + 1 := by linarith
+  unfold tolerance
+  refine ⟨div_pos (by linarith) hp, (div_lt_iff₀ hp).mpr (by linarith), ?_⟩
+  field_simp
+  ring
+
+theorem unique_at {k e x y : ℝ} {r s : ℕ} (hk : 1 < k)
+    (he : 0 ≤ e) (ht : e < tolerance k)
+    (hr : FitsAt k e x y r) (hs : FitsAt k e x y s) : r = s := by
+  obtain ⟨_,hl,eq⟩ := boundary hk
+  have h := ht.trans hl
+  have gap : (1+e)^2 < k*(1-e)^2 := by
+    have hp : 1+e < Real.sqrt k * (1-e) := by
+      nlinarith [Real.sqrt_nonneg k]
+    have q := pow_lt_pow_left₀ hp (show 0 ≤ 1+e by linarith) (show 2 ≠ 0 by decide)
+    rwa [mul_pow, Real.sq_sqrt (by linarith)] at q
+  rcases lt_trichotomy r s with l|l|l
+  · exact (apart hk he h gap hr hs l).elim
+  · exact l
+  · exact (apart hk he h gap hs hr l).elim
+
+theorem sharp_at {k : ℝ} (hk : 1 < k) :
+    ∃ x y : ℝ, FitsAt k (tolerance k) x y 0 ∧ FitsAt k (tolerance k) x y 1 := by
+  obtain ⟨h,l,eq⟩ := boundary hk
+  let t := tolerance k
+  have bal : (1+t)^2 = k*(1-t)^2 := by
+    calc
+      _ = (Real.sqrt k * (1-t))^2 := congrArg (fun z : ℝ => z^2) eq
+      _ = _ := by rw [mul_pow, Real.sq_sqrt (by linarith)]
+  change 0 < t at h
+  change t < 1 at l
+  refine ⟨(1-t)*(1+t),(1+t)^2,?_,?_⟩
+  · change FitsAt k t _ _ _
+    refine ⟨1+t, by linarith, le_rfl, ?_, ?_, ?_⟩ <;> norm_num <;> nlinarith
+  · change FitsAt k t _ _ _
+    refine ⟨1-t, by linarith, ?_, ?_, ?_, ?_⟩ <;> norm_num
+    · nlinarith
+    · nlinarith
+    · linarith only [bal]
+    · nlinarith [mul_nonneg (show 0 ≤ k*t by positivity) (show 0 ≤ 1-t by linarith)]
+
+/-- Each measurement differs from the underlying sample by at most σ. -/
+theorem noise_fit {k C M h σ e x y u v : ℝ} (r : ℕ)
+    (hk : 1 < k) (hc : 0 < C) (hh : 0 < h) (hm : 0 ≤ M) (hn : 0 ≤ σ)
+    (budget : M*k*h + σ/h^r ≤ e*C)
+    (hu : |u-C*h^r| ≤ M*h*h^r) (hv : |v-C*(k*h)^r| ≤ M*(k*h)*(k*h)^r)
+    (hx : |x-u| ≤ σ) (hy : |y-v| ≤ σ) : FitsAt k e x y r := by
+  have kp : 0 < k := by linarith
+  have hkh : h ≤ k*h := by nlinarith
+  have aux : ∀ t z w : ℝ, h ≤ t → t ≤ k*h →
+      |w-C*t^r| ≤ M*t*t^r → |z-w| ≤ σ → |z-C*t^r| ≤ e*C*t^r := by
+    intro t z w lo hi hw hz
+    have tp := hh.trans_le lo
+    have bd : M*t + σ/t^r ≤ e*C := by
+      have div := div_le_div_of_nonneg_left hn (pow_pos hh r) (pow_le_pow_left₀ hh.le lo r)
+      nlinarith [mul_le_mul_of_nonneg_left hi hm]
+    have d := (div_le_iff₀ (pow_pos tp r)).mp (show σ/t^r ≤ e*C-M*t by linarith)
+    rw [abs_le] at hw hz ⊢
+    constructor <;> linarith
+  have a := abs_le.mp (aux h x u le_rfl hkh hu hx)
+  have b := abs_le.mp (aux (k*h) y v hkh le_rfl hv hy)
+  rw [mul_pow] at b
+  refine ⟨C*h^r, by positivity, ?_, ?_, ?_, ?_⟩ <;> linarith only [a.1,a.2,b.1,b.2]
+
+noncomputable def stepSize (B σ : ℝ) (r : ℕ) : ℝ :=
+  ((r:ℝ)*σ/B) ^ (↑(r+1 : ℕ) : ℝ)⁻¹
+
+/-- B = M*k. Dividing the objective by positive C preserves this minimum. -/
+theorem optimal_step {B σ h : ℝ} {r : ℕ} (hb : 0 < B) (hn : 0 < σ)
+    (hr : 0 < r) (hh : 0 < h) :
+    0 < stepSize B σ r ∧
+    B * stepSize B σ r + σ / stepSize B σ r ^ r ≤ B*h + σ/h^r := by
+  let t := stepSize B σ r
+  have tp : 0 < t := by unfold t stepSize; positivity
+  have eq : B*t^(r+1) = (r:ℝ)*σ := by
+    unfold t stepSize
+    rw [Real.rpow_inv_natCast_pow (by positivity) (by omega)]
+    field_simp
+  have p := one_add_mul_le_pow (show -2 ≤ t/h-1 by
+    linarith [div_pos tp hh]) r
+  rw [show 1+(t/h-1) = t/h by ring, div_pow] at p
+  have q : 2-h/t ≤ t/h := by
+    field_simp
+    nlinarith [sq_nonneg (t-h)]
+  have u : 1+(r:ℝ)*(1-h/t) ≤ t^r/h^r := by
+    nlinarith [mul_le_mul_of_nonneg_left q (Nat.cast_nonneg (α := ℝ) r)]
+  have z := mul_le_mul_of_nonneg_left u (show 0 ≤ σ/t^r by positivity)
+  have bal : B = (r:ℝ)*σ / t^(r+1) := (eq_div_iff (by positivity)).mpr eq
+  refine ⟨tp, ?_⟩
+  change B*t + σ/t^r ≤ _
+  rw [bal, pow_succ]
+  field_simp at z ⊢
+  linarith only [z]
+
+theorem robust_order {k C M h σ e x y u v : ℝ} (r : ℕ)
+    (hk : 1 < k) (hc : 0 < C) (hh : 0 < h) (hm : 0 ≤ M) (hn : 0 ≤ σ)
+    (he : 0 ≤ e) (ht : e < tolerance k)
+    (budget : M*k*h + σ/h^r ≤ e*C)
+    (hu : |u-C*h^r| ≤ M*h*h^r) (hv : |v-C*(k*h)^r| ≤ M*(k*h)*(k*h)^r)
+    (hx : |x-u| ≤ σ) (hy : |y-v| ≤ σ) :
+    ∀ s : ℕ, FitsAt k e x y s ↔ s = r := by
+  have fit := noise_fit r hk hc hh hm hn budget hu hv hx hy
+  intro s
+  exact ⟨fun hs => unique_at hk he ht hs fit, fun eq => eq.symm ▸ fit⟩
+
 end TwoScales
+
 #print axioms TwoScales.doubling
 #print axioms TwoScales.unique
 #print axioms TwoScales.sharp
@@ -192,3 +352,9 @@ end TwoScales
 
 #print axioms TwoScales.finite_step_fits
 #print axioms TwoScales.finite_step_identification
+#print axioms TwoScales.ratio_limit
+#print axioms TwoScales.unique_at
+#print axioms TwoScales.sharp_at
+#print axioms TwoScales.noise_fit
+#print axioms TwoScales.optimal_step
+#print axioms TwoScales.robust_order

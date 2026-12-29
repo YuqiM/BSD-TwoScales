@@ -2,7 +2,7 @@
 
 Private working research for a possible Justin Sun Prize exposition entry (JSP-000003).
 
-Order of vanishing of an analytic function can be interpreted as a two-scale measurement problem. Our Lean development establishes the limit of the doubling ratio, a sharp deterministic error threshold of 3 − 2√2, and conditional finite-step and extrapolation guarantees. Two elliptic curves illustrate the idea numerically.
+Order of vanishing of an analytic function can be interpreted as a two-scale measurement problem. Our Lean development establishes the limit of the doubling ratio, a sharp deterministic error threshold of 3 − 2√2, and conditional finite-step and extrapolation guarantees. Three elliptic curves illustrate the idea numerically.
 
 **Scope:** These are supporting results in real analysis and measurement uncertainty. They do not prove the Birch–Swinnerton-Dyer conjecture, certify an arbitrary curve's rank, or establish priority for an original solution. The full BSD verification is external. Research novelty and prize eligibility remain unconfirmed.
 
@@ -27,7 +27,7 @@ python -m pip install -r requirements.txt
 python examples.py
 ```
 
-The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. A clean CI run must still be confirmed.
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. The original nine-theorem CI run passed. Check Actions for the latest expanded run.
 
 ## Publication status
 

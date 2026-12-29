@@ -4,7 +4,7 @@ m.mp.dps = 40
 
 def coefficients(N, limit):
     # Models y^2 + y = x^3 + b x^2 + c x + d from LMFDB.
-    b,c,d = {11:(-1,-7820,-263580),37:(0,-1,0)}[N]
+    b,c,d = {11:(-1,-7820,-263580),37:(0,-1,0),389:(1,-2,0)}[N]
     a = [0,1] + [0]*(limit-1)
     for n in range(2,limit+1):
         p = next((k for k in range(2,n) if n%k==0),n)
@@ -20,7 +20,7 @@ def coefficients(N, limit):
 
 def value(N, h, a):
     # Split the completed Mellin integral at 1 and use the functional equation.
-    root = {11:1,37:-1}[N]
+    root = {11:1,37:-1,389:1}[N]
     s = 1+h
     k = 2*m.pi/m.sqrt(N)
     def tail(z):
@@ -30,8 +30,9 @@ def value(N, h, a):
 
 if __name__ == '__main__':
     for N,r,ref in [(11,0,'0.25384186085591068433775892335'),
-                    (37,1,'0.30599977383405230182048368332')]:
-        a = coefficients(N,72)
+                    (37,1,'0.30599977383405230182048368332'),
+                    (389,2,'0.75931650028842677023019260790')]:
+        a = coefficients(N,240 if N==389 else 72)
         print('LMFDB',str(N)+'.a1','h, L(1+h), L(1+2h), ratio, extrapolation')
         for j in [1,2,3,5,7]:
             h = m.mpf(10)**(-j)

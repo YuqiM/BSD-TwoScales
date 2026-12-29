@@ -4,7 +4,7 @@
 - [x] Add finite-step fit and identification theorems with explicit remainder hypotheses.
 - [x] Audit all public theorem dependencies.
 - [x] Reproduce two numerical experiments.
-- [ ] Confirm clean GitHub Actions verification.
+- [x] Confirm initial nine-theorem GitHub Actions verification.
 - [ ] Review literature on order estimation, Richardson extrapolation and worst-case relative measurement error.
 - [ ] Compare with competing MathDB BSD expositions and establish distinct educational value.
 - [ ] Expand the algebraic and analytic background and explain the actual published full proof with precise sources.
@@ -15,3 +15,10 @@
 - [ ] Obtain explicit approval before any MathDB prize submission.
 
 The supporting theorems are not the prize's complete Lean formalization of BSD. No automatic qualification or award is asserted.
+
+## General spacing and noise
+
+- [x] Prove the limiting ratio, uniqueness and boundary counterexample at arbitrary k > 1.
+- [x] Derive a sufficient error budget and prove global minimization at fixed k for positive order and positive error constants.
+- [x] Compare 389.a1 against 11.a1 to separate orders of the same parity.
+- [ ] Obtain independently certified numerical intervals before using finite samples to certify an order.

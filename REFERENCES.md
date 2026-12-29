@@ -14,3 +14,5 @@ These references support the background and numerical comparison. The local Lean
 - *Local Prime Clocks Reading a Global Mordell-Weil Lattice: An Illustrated Mathematical Exposition and Architectural Guide to the Birch–Swinnerton–Dyer Conjecture*, MathDB 2612.00047v1, https://mathdb.com/pdf/2612.00047v1 . It includes a narrated film and rational verifier. This is evidence of competing work, not evidence of selection by the committee. Compare scope and original contributions before investing in a public release.
 
 The official pilot requires content review and committee selection for an exposition. Payment additionally requires verification of the complete original problem. Our private timestamp does not establish public priority.
+
+- LMFDB 389.a1, rank two and normalized special value https://www.lmfdb.org/EllipticCurve/Q/389/a/1

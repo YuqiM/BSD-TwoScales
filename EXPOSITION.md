@@ -114,3 +114,67 @@ The case M=0 has exact normalized readings. Importantly these hypotheses
 must be certified independently before treating the result as a practical
 rank certificate. We have not established computable rank-independent
 bounds for arbitrary elliptic curves.
+
+## Choosing the spacing when observations are noisy
+
+Let k > 1. Writing F(t) = t^r U(t) with U(t) tending to a nonzero C,
+the ratio F(kh)/F(h) tends to k^r. The unknown coefficient cancels.
+For relative error e in [0,1), the possible ratios for order r run from
+k^r / b to k^r b, where b = (1+e)/(1−e). Adjacent intervals touch when
+b² = k. Thus a uniform guarantee of at most one order requires
+
+$$e < T(k) = (\sqrt{k}-1)/(\sqrt{k}+1).$$
+
+At equality set x=(1−e)(1+e) and y=(1+e)². The two explanations are
+order zero with A=1+e, and order one with A=1−e. The identity
+(1+e)² = k(1−e)² makes both possible. Increasing e retains these fits.
+The Lean results are ratio_limit, unique_at and sharp_at.
+
+Suppose the exact samples at t=h,kh satisfy
+$|F(t)-Ct^r|\le Mt^{r+1}$, with C>0, M≥0. Each observed sample
+may incur additional absolute error of at most σ≥0. Dividing the sum
+of errors by the leading magnitude gives the conservative common bound
+
+$$E(h,k) = (Mkh+\sigma/h^r)/C.$$
+
+The Taylor error is largest at the outer scale and the noise term is
+largest at the inner scale. Consequently this sum may overestimate
+the worst error. When E < T(k), noise_fit and robust_order imply that
+exactly the true order fits. The threshold is sharp for the independent
+relative-error model. We make no sharpness claim for this sufficient
+absolute-noise budget.
+
+### A global minimum without differentiation
+
+For r≥1, M>0 and σ>0, put B=Mk. Define
+$t=(r\sigma/B)^{1/(r+1)}$. For every h>0 the elementary inequality
+$t/h + h/t \ge 2$ and Bernoulli's inequality give
+
+$$(t/h)^r \ge 1+r(t/h-1) \ge 1+r(1-h/t).$$
+
+Multiply by σ/t^r and use $Bt^{r+1}=r\sigma$. Rearranging yields
+$Bh+\sigma/h^r \ge Bt+\sigma/t^r$. This is the optimal_step proof.
+It minimizes the conservative bound at fixed k. Both sampling
+locations must still be inside the region of valid remainder bounds.
+If r=0 the noise term is constant and decreasing h reduces the Taylor
+bound. For unknown r, optimizing with the tabulated rank is a
+retrospective exercise. Inferring r from two values needs independent
+control of the error model.
+
+### A same-parity test
+
+The curve [389.a1](https://www.lmfdb.org/EllipticCurve/Q/389/a/1)
+has equation y²+y=x³+x²−2x. It shares the positive functional equation
+sign of 11.a1. The sign alone cannot distinguish their orders zero
+and two. The following computation uses 240 terms for 389.a1.
+
+| h | Doubling ratio | Extrapolated coefficient using r=2 |
+|---:|---:|---:|
+| 0.1 | 3.741930043 | 0.7608916735 |
+| 0.001 | 3.997728883 | 0.7593168846 |
+| 0.0000001 | 3.999999773 | 0.7593165003 |
+
+The ratio is computed without supplying r. The extrapolation uses r.
+The tabulated comparison is L''(E,1)/2!, approximately 0.7593165003.
+At the smallest step the inner reading is only about 7.59 × 10⁻¹⁵.
+Even a small absolute noise floor could dominate that reading.
