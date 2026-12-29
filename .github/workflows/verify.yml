@@ -13,7 +13,7 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib cache
-        run: lake exe cache get $(awk '/^import / {print $2}' TwoScales.lean)
+        run: lake exe cache get $(awk '/^import / {print $2}' TwoScales.lean Polynomial.lean | grep '^Mathlib[.]' | sort -u)
       - name: Verify source and audit axioms
         run: bash scripts/verify.sh
       - uses: actions/setup-python@v5
@@ -39,3 +39,4 @@ jobs:
           python check_coefficients.py < "$RUNNER_TEMP/higher.txt"
           python higher.py < "$RUNNER_TEMP/higher.txt"
           python fourth.py < "$RUNNER_TEMP/higher.txt"
+          python term_check.py

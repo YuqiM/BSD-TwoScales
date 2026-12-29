@@ -144,6 +144,10 @@ point-count program checked every coefficient against PARI/GP. Agreement
 tests the coefficient data. It does not check the incomplete gamma
 evaluation or prove that the lower Taylor coefficients vanish.
 
+We can also split each reading into 8,000 signed integers and an error bound. On the scale of the table, shortening the sum costs at most 0.380. Rounding the integer total to the displayed center costs at most 0.500. The remaining 0.008 comes from allowing one unit of error per term at a scale a million times finer. Together that gives 0.888, inside the target of 0.9.
+
+Lean checks the signed totals, the analytic approximation and the implication from individual term bounds. It also bounds the common rate to a width of $10^{-140}$. Arb checks the remaining 24,000 comparisons. The [certificate guide](CERTIFICATION.md) spells out exactly what a reader would still have to prove.
+
 ### Why more readings cannot settle the question alone
 
 Pick any finite collection S of nonzero real sample locations and form

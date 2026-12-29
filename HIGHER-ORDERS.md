@@ -227,6 +227,8 @@ tail and applying the Taylor estimate, the exact Lean interval is
 $(689.2327818,689.2327828)$. The shorter displayed Arb ball in fourth.txt
 is rounded outward and therefore wider.
 
+See the [finite polynomial reduction](CERTIFICATION.md) for an alternative to incomplete gamma functions, the Lean-checked rate and totals, and the remaining hypotheses.
+
 ### Local data check
 
 check_coefficients.py computes the discriminant, factors it by trial

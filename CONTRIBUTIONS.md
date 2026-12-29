@@ -15,3 +15,5 @@ ChatGPT drafted the external proof guide, Cauchy estimates, exact sample counter
 ChatGPT prepared MANUSCRIPT.md, formalized the shifted integral, series and conductor bounds, and developed the finite-set ambiguity and conditional separation arguments. Yuqi Meng has not yet approved the draft for publication.
 
 ChatGPT implemented the explicit point-count series, the kernel regularity and tail proofs, the rational interval implication, and the Python comparison against PARI/GP. These checks are part of the AI-assisted work. Independent human review remains outstanding.
+
+ChatGPT developed the numerical reduction, generated and tested the tables, proved the shared rate bound, and prepared the illustrated review essay and video with synthetic narration and captions. Independent mathematical and editorial review is pending.

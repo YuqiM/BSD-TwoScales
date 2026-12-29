@@ -1,0 +1,4 @@
+'TwoScales.traceInt_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.coeffInt_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.square_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.fiber_square' depends on axioms: [propext, Classical.choice, Quot.sound]

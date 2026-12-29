@@ -44,5 +44,9 @@ The supporting theorems are not the prize's complete Lean formalization of BSD. 
 - [x] Prove regularity, parity, disk estimates and the 9,000-term tail for the explicit series used for 234446.a1.
 - [x] Check 10,300 Fourier coefficients against a second point-count implementation, including a separate conductor and root sign check.
 - [x] Prove the fourth-coefficient interval conditional on three finite numerical inputs.
-- [ ] Certify the three rational enclosures of finite sums inside Lean. They are currently tested by Arb.
+- [x] Bound the common rate to 140 decimal places in Lean.
+- [x] Reduce the integrals to finite endpoint expressions, check the signed totals and propagate the error budget in Lean.
+- [x] Check all 24,000 comparisons externally using Arb.
+- [x] Prove the integer coefficient recurrence agrees at every index and justify completing the square for odd primes.
+- [ ] Prove the three finite enclosures unconditionally. Start with the coefficient evaluator and outward-rounded power bounds, then discharge EndpointChecks.
 - [ ] Identify the point-count series with the completed Hasse–Weil L-functions in Lean. The modularity and Mellin arguments remain external.

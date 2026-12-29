@@ -22,13 +22,14 @@ Order of vanishing of an analytic function can be interpreted as a two-scale mea
 The repository pins Lean 4.34.1 and a Mathlib commit, including its transitive dependency manifest. From the repository root, with elan, Git and Python 3 available:
 
 ```sh
-lake exe cache get $(awk '/^import / {print $2}' TwoScales.lean)
+lake exe cache get $(awk '/^import / {print $2}' TwoScales.lean Polynomial.lean | grep '^Mathlib[.]' | sort -u)
 bash scripts/verify.sh
 python -m pip install -r requirements.txt
 python examples.py
+python term_check.py
 ```
 
-The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The local source check used the same Mathlib revision in an existing environment. The 49-theorem CI run passed. Check Actions for the latest expanded run.
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The audit checks 73 base results, 23 interval entries, four integer point-count results and one precise rate bound. The build regenerates the integer lists and rate witnesses in a temporary directory. See [the numerical proof](CERTIFICATION.md) for the remaining term hypotheses and the distinction between kernel and Arb checks.
 
 ## Publication status
 
