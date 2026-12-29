@@ -1,10 +1,11 @@
+import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! Two-scale order detection. All statements concern real functions or
+/-! Two-scale order detection. Statements concern real or complex functions and
 two real observations. No assumption about elliptic curves is made. -/
 open Filter Topology
 namespace TwoScales
@@ -471,6 +472,84 @@ theorem fourth_interval {C A D h x y z p q r : ℝ} (hh : 0 < h)
   rw [abs_le] at hx hy hz ⊢
   constructor <;> field_simp <;> linarith
 
+open Filter Topology
+noncomputable def coeffRe (F : ℂ → ℂ) (k : ℕ) : ℝ :=
+  (iteratedDeriv k F 0).re / (k.factorial : ℝ)
+
+theorem cauchy_coeff {F : ℂ → ℂ} {B : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1))
+    (hb : ∀ z ∈ Metric.sphere (0 : ℂ) 1, ‖F z‖ ≤ B) (k : ℕ) :
+    |coeffRe F k| ≤ B := by
+  have h := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k
+    (by norm_num : (0:ℝ) < 1) hf hb
+  have hp : (0 : ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
+  rw [coeffRe, abs_div, abs_of_pos hp, div_le_iff₀ hp, mul_comm B]
+  simpa using (Complex.abs_re_le_norm _).trans h
+
+theorem cauchy_tail {F : ℂ → ℂ} {B t S : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1))
+    (hb : ∀ z ∈ Metric.sphere (0 : ℂ) 1, ‖F z‖ ≤ B)
+    (ht : 0 ≤ t) (hlt : t < 1) (d m : ℕ)
+    (hs : HasSum (fun n : ℕ => coeffRe F (d+2*n) * (t^2)^n) S) :
+    |S - ∑ n ∈ Finset.range m, coeffRe F (d+2*n) * (t^2)^n| ≤
+      B * (t^2)^m / (1-t^2) := by
+  have hg := (hasSum_geometric_of_lt_one (sq_nonneg t)
+    (by nlinarith : t^2 < 1)).mul_left (B * (t^2)^m)
+  rw [div_eq_mul_inv, ← Real.norm_eq_abs]
+  apply ((hasSum_nat_add_iff' m).mpr hs).norm_le_of_bounded hg
+  intro n
+  simp only [Real.norm_eq_abs, abs_mul, abs_of_nonneg (show 0 ≤ (t^2)^(n+m) by positivity)]
+  exact (mul_le_mul_of_nonneg_right (cauchy_coeff hf hb _) (by positivity :
+    0 ≤ (t^2)^(n+m))).trans_eq (by rw [pow_add]; ring)
+
+theorem cauchy_two {F : ℂ → ℂ} {B h u v : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1))
+    (hb : ∀ z ∈ Metric.sphere (0 : ℂ) 1, ‖F z‖ ≤ B)
+    (hh : 0 < h) (hlt : 2*h < 1) (d : ℕ)
+    (hu : HasSum (fun n : ℕ => coeffRe F (d+2*n) * (h^2)^n) u)
+    (hv : HasSum (fun n : ℕ => coeffRe F (d+2*n) * ((2*h)^2)^n) v) :
+    let p := B*h^4/(1-h^2)
+    let q := B*(2*h)^4/(1-(2*h)^2)
+    |(4*u-v)/3-coeffRe F d| ≤ (4*p+q)/3 ∧
+    |(v-u)/(3*h^2)-coeffRe F (d+2)| ≤ (p+q)/(3*h^2) := by
+  dsimp only
+  apply parity_intervals hh
+  · simpa [Finset.sum_range_succ, ← pow_mul] using
+      cauchy_tail hf hb hh.le (by linarith) d 2 hu
+  · simpa [Finset.sum_range_succ, ← pow_mul] using
+      cauchy_tail hf hb (by linarith : 0 ≤ 2*h) hlt d 2 hv
+
+theorem cauchy_even {F : ℂ → ℂ} {B t x : ℝ}
+    (hf : DiffContOnCl ℂ F (Metric.ball 0 1))
+    (hb : ∀ z ∈ Metric.sphere (0 : ℂ) 1, ‖F z‖ ≤ B)
+    (ht : 0 ≤ t) (hlt : t < 1)
+    (hx : HasSum (fun n : ℕ => coeffRe F (0+2*n) * (t^2)^n) x) :
+    |x-(coeffRe F 0+coeffRe F 2*t^2+coeffRe F 4*t^4)| ≤ B*t^6/(1-t^2) := by
+  simpa [Finset.sum_range_succ, ← pow_mul] using cauchy_tail hf hb ht hlt 0 3 hx
+
+/-- A bounded fourth-order quotient forces the quadratic coefficient to vanish. -/
+theorem bounded_fourth_zero {G : ℝ → ℝ} {A M : ℝ}
+    (ha : Tendsto (fun t => G t / t^2) (𝓝[>] 0) (𝓝 A))
+    (hb : ∀ᶠ t in 𝓝[>] (0:ℝ), |G t / t^4| ≤ M) : A = 0 := by
+  have lim : Tendsto (fun t : ℝ => M*t^2) (𝓝[>] 0) (𝓝 0) := by
+    simpa using (tendsto_const_nhds (x := M)).mul
+      ((tendsto_nhdsWithin_of_tendsto_nhds (s := Set.Ioi 0)
+        (tendsto_id (x := 𝓝 (0:ℝ)))).pow 2)
+  apply abs_nonpos_iff.mp
+  apply le_of_tendsto_of_tendsto ha.abs lim
+  filter_upwards [hb, self_mem_nhdsWithin] with t h ht
+  have hp : 0 < t := ht
+  change |G t / t^2| ≤ M*t^2
+  rw [show G t / t^2 = G t / t^4 * t^2 by field_simp, abs_mul, abs_of_pos (sq_pos_of_pos hp)]
+  exact mul_le_mul_of_nonneg_right h (sq_nonneg t)
+
+/-- Exact agreement at three scales still permits a different quadratic term. -/
+theorem three_sample_alias {h : ℝ} (hh : 0 < h) :
+    let P := fun t : ℝ => (t^2-h^2)*(t^2-(2*h)^2)*(t^2-(3*h)^2)
+    P h = 0 ∧ P (2*h) = 0 ∧ P (3*h) = 0 ∧ P 0 ≠ 0 := by
+  dsimp only
+  simp [hh.ne']
+
 end TwoScales
 
 #print axioms TwoScales.doubling
@@ -501,3 +580,9 @@ end TwoScales
 #print axioms TwoScales.tiny_term
 #print axioms TwoScales.rank_sandwich
 #print axioms TwoScales.fourth_interval
+#print axioms TwoScales.cauchy_coeff
+#print axioms TwoScales.cauchy_tail
+#print axioms TwoScales.cauchy_two
+#print axioms TwoScales.cauchy_even
+#print axioms TwoScales.bounded_fourth_zero
+#print axioms TwoScales.three_sample_alias
