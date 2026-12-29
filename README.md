@@ -63,3 +63,7 @@ python check_coefficients.py < /tmp/bsd-higher.txt
 python higher.py < /tmp/bsd-higher.txt
 python fourth.py < /tmp/bsd-higher.txt
 ```
+
+## Illustrated exposition
+
+See [the essay and film sources](media/README.md) and [video transcript](media/TRANSCRIPT.md). The draft explicitly separates computations, formal implications and the external rank result.
