@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.Schwarz
@@ -629,6 +631,195 @@ theorem analytic_fourth {F : ℂ → ℂ} {B h : ℝ}
     (aux (2*h) (by linarith) (by linarith)) (aux (3*h) (by linarith) hlt)
 
 
+theorem sum_majorant {a : ℝ} (ha : 0 < a) :
+    let q := 1/(1+a)
+    HasSum (fun n : ℕ => 2*q^(n+1)*(((n:ℝ)+1)/a+1/a^2)) (2*(2+a)/a^3) := by
+  let q := 1/(1+a)
+  have hq : 0 < q := by unfold q; positivity
+  have hl : q < 1 := by unfold q; rw [div_lt_one (by positivity)]; linarith
+  have H : HasSum (fun n : ℕ => ((n:ℝ)+1)*q^n) (1/(1-q)^2) := by
+    simpa using hasSum_choose_mul_geometric_of_norm_lt_one 1
+      (show ‖q‖ < 1 by rwa [Real.norm_eq_abs, abs_of_pos hq])
+  have K := (H.mul_left (2*q/a)).add
+    ((hasSum_geometric_of_lt_one hq.le hl).mul_left (2*q/a^2))
+  change HasSum (fun n : ℕ => 2*q^(n+1)*(((n:ℝ)+1)/a+1/a^2)) _
+  convert K using 1
+  · funext n
+    rw [pow_succ]
+    ring
+  · rw [← disk_constant ha]
+    change 2*(q/((1-q)^2*a)+q/((1-q)*a^2)) = _
+    have hq1 : 0 < 1-q := by linarith
+    field_simp
+
+theorem mellin_bound {a : ℝ} (ha : 0 < a) {b u v : ℕ → ℂ} {S : ℂ}
+    (hs : HasSum (fun n : ℕ => b (n+1)*(u (n+1)+v (n+1))) S)
+    (hb : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n:ℝ)^2)
+    (hu : ∀ n : ℕ, 0 < n → ‖u n‖ ≤ (1/(1+a))^n * (1/(a*n)+1/(a*n)^2))
+    (hv : ∀ n : ℕ, 0 < n → ‖v n‖ ≤ (1/(1+a))^n * (1/(a*n)+1/(a*n)^2)) :
+    ‖S‖ ≤ 2*(2+a)/a^3 := by
+  apply hs.norm_le_of_bounded (sum_majorant ha)
+  intro n
+  simpa using term_majorant ha (Nat.succ_pos n) (hb _ (Nat.succ_pos n))
+    (hu _ (Nat.succ_pos n)) (hv _ (Nat.succ_pos n))
+
+open MeasureTheory Set Real
+
+theorem shifted_mass {r : ℝ} (hr : 0 < r) :
+    (∫ x : ℝ in Ioi 0, (1+x)*Real.exp (-(r*x))) = 1/r + 1/r^2 ∧
+    IntegrableOn (fun x : ℝ => (1+x)*Real.exp (-(r*x))) (Ioi 0) := by
+  have h1 : (∫ x : ℝ in Ioi 0, Real.exp (-(r*x))) = 1/r := by
+    simpa using Real.integral_rpow_mul_exp_neg_mul_Ioi (by norm_num : (0:ℝ)<1) hr
+  have h2 : (∫ x : ℝ in Ioi 0, x*Real.exp (-(r*x))) = 1/r^2 := by
+    simpa [show (2:ℝ)-1=1 by norm_num, Real.rpow_two] using
+      Real.integral_rpow_mul_exp_neg_mul_Ioi (by norm_num : (0:ℝ)<2) hr
+  have i1 : IntegrableOn (fun x : ℝ => Real.exp (-(r*x))) (Ioi 0) := by
+    by_contra h
+    exact (show 1/r ≠ 0 by positivity) (h1.symm.trans (integral_undef h))
+  have i2 : IntegrableOn (fun x : ℝ => x*Real.exp (-(r*x))) (Ioi 0) := by
+    by_contra h
+    exact (show 1/r^2 ≠ 0 by positivity) (h2.symm.trans (integral_undef h))
+  simp only [add_mul, one_mul]
+  exact ⟨(integral_add i1 i2).trans (congrArg₂ (· + ·) h1 h2), i1.add i2⟩
+
+
+noncomputable def kernel (c : ℝ) (n : ℕ) (z : ℂ) : ℂ :=
+  ∫ x : ℝ in Ioi 0, ((↑(1+x) : ℂ)^z) * ↑(Real.exp (-(c*n*(1+x))))
+
+theorem kernel_bound {c a : ℝ} {n : ℕ} {z : ℂ} (ha : 0 < a)
+    (hac : a ≤ c) (hn : 0 < n) (hz : z.re ≤ 1) :
+    ‖kernel c n z‖ ≤ (1/(1+a))^n * (1/(a*n)+1/(a*n)^2) := by
+  have hr : 0 < a*n := by positivity
+  have hm := shifted_mass hr
+  have hq : Real.exp (-a) ≤ 1/(1+a) := by
+    rw [Real.exp_neg, ← one_div]
+    exact one_div_le_one_div_of_le (by positivity) (by linarith [Real.add_one_le_exp a])
+  unfold kernel
+  refine (norm_integral_le_of_norm_le (hm.2.const_mul ((1/(1+a))^n)) ?_).trans_eq ?_
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
+    have hx' : 0 < x := hx
+    rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity),
+      Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+    change _ ≤ (1/(1+a))^n * ((1+x)*Real.exp (-(a*n*x)))
+    rw [mul_left_comm]
+    apply mul_le_mul _ _ (Real.exp_pos _).le (by positivity)
+    · simpa using Real.rpow_le_rpow_of_exponent_le (by linarith : 1 ≤ 1+x) hz
+    · calc
+        _ ≤ Real.exp (↑n*(-a) + -(a*n*x)) := by
+          apply Real.exp_le_exp.mpr
+          nlinarith [mul_le_mul_of_nonneg_right hac (by positivity : 0 ≤ (n:ℝ)*(1+x))]
+        _ ≤ _ := by
+          rw [Real.exp_add, Real.exp_nat_mul]
+          exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Real.exp_pos _).le hq n)
+            (Real.exp_pos _).le
+  · rw [integral_const_mul, hm.1]
+
+def SplitAt (N : ℝ) (w : ℂ) (b : ℕ → ℂ) (F : ℂ → ℂ) (z : ℂ) : Prop :=
+  let c := 2*Real.pi/Real.sqrt N
+  HasSum (fun n : ℕ => b (n+1)*(kernel c (n+1) z + w*kernel c (n+1) (-z))) (F z)
+
+theorem conductor_disk {N M : ℝ} {w : ℂ} {b : ℕ → ℂ} {F : ℂ → ℂ}
+    (hn : 0 < N) (hm : 0 < M) (hN : N ≤ M^2) (hw : ‖w‖ = 1)
+    (hb : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n:ℝ)^2)
+    {z : ℂ} (hz : ‖z‖ ≤ 1) (hs : SplitAt N w b F z) :
+    ‖F z‖ ≤ 2*(2+6/M)/(6/M)^3 := by
+  have ha : 0 < 6/M := by positivity
+  have hc : 6/M ≤ 2*Real.pi/Real.sqrt N := by
+    have hrt := (Real.sqrt_le_iff.mpr ⟨hm.le, hN⟩)
+    rw [div_le_div_iff₀ hm (by positivity)]
+    nlinarith [mul_lt_mul_of_pos_right Real.pi_gt_three hm]
+  apply mellin_bound ha (b := b) (u := fun n => kernel (2*Real.pi/Real.sqrt N) n z)
+    (v := fun n => w*kernel (2*Real.pi/Real.sqrt N) n (-z)) hs hb
+  · exact fun _ h => kernel_bound ha hc h ((Complex.re_le_norm _).trans hz)
+  · intro n h
+    rw [norm_mul, hw, one_mul]
+    exact kernel_bound ha hc h ((Complex.re_le_norm _).trans (by simpa using hz))
+
+theorem disk234446 {b : ℕ → ℂ} {F : ℂ → ℂ}
+    (hb : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n:ℝ)^2)
+    {z : ℂ} (hz : ‖z‖ ≤ 1) (hs : SplitAt 234446 1 b F z) :
+    ‖F z‖ ≤ 57394900/27 := by
+  have h := conductor_disk (M := 485) (by norm_num) (by norm_num) (by norm_num)
+    (by simp) hb hz hs
+  norm_num at h ⊢
+  exact h
+
+theorem disk5077 {b : ℕ → ℂ} {F : ℂ → ℂ}
+    (hb : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n:ℝ)^2)
+    {z : ℂ} (hz : ‖z‖ ≤ 1) (hs : SplitAt 5077 (-1) b F z) :
+    ‖F z‖ ≤ 7200 := by
+  have h := conductor_disk (M := 72) (by norm_num) (by norm_num) (by norm_num)
+    (by simp) hb hz hs
+  norm_num at h
+  exact h
+
+/-- A zero index encodes an absent Euler correction term. -/
+def EulerSteps (b : ℕ → ℂ) : Prop :=
+  b 0 = 0 ∧ ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n:ℝ) ∨
+    ∃ p m k : ℕ, 2 ≤ p ∧ n = p*m ∧ k ≤ m ∧
+      ‖b n‖ ≤ (p:ℝ) * (‖b m‖ + ‖b k‖)
+
+theorem euler_growth {b : ℕ → ℂ} (h : EulerSteps b) (n : ℕ) :
+    ‖b n‖ ≤ (n:ℝ)^2 := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases hn : n = 0
+    · simp [hn, h.1]
+    have hn' : 0 < n := Nat.pos_of_ne_zero hn
+    rcases h.2 n hn' with hs | ⟨p,m,k,hp,he,hk,hs⟩
+    · have ho : (1:ℝ) ≤ n := by exact_mod_cast hn'
+      exact hs.trans (by nlinarith)
+    have hm : m < n := by
+      have : 2*m ≤ n := he.symm ▸ Nat.mul_le_mul_right m hp
+      omega
+    have hpr : (2:ℝ) ≤ p := by exact_mod_cast hp
+    have hkr : (k:ℝ) ≤ m := by exact_mod_cast hk
+    calc
+      _ ≤ _ := hs
+      _ ≤ (p:ℝ) * ((m:ℝ)^2 + (m:ℝ)^2) := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        exact add_le_add (ih m hm) ((ih k (hk.trans_lt hm)).trans (by gcongr))
+      _ ≤ (n:ℝ)^2 := by
+        rw [he, Nat.cast_mul, mul_pow]
+        nlinarith [mul_le_mul_of_nonneg_right (show 2*(p:ℝ) ≤ (p:ℝ)^2 by nlinarith)
+          (sq_nonneg (m:ℝ))]
+
+theorem fourth234446 {b : ℕ → ℂ} {F : ℂ → ℂ} {h : ℝ}
+    (hb : EulerSteps b) (hf : DiffContOnCl ℂ F (Metric.ball 0 1))
+    (hs : ∀ z, ‖z‖ ≤ 1 → SplitAt 234446 1 b F z)
+    (he : ∀ z, F (-z) = F z) (hh : 0 < h) (hlt : 3*h < 1) :
+    let R := fun t : ℝ => (57394900/27)*t^6/(1-t^2)
+    let g := fun t : ℝ => (F t).re
+    |(5*g h-8*g (2*h)+3*g (3*h))/(120*h^4)-coeffRe F 4| ≤
+      (5*R h+8*R (2*h)+3*R (3*h))/(120*h^4) := by
+  apply analytic_fourth hf _ he hh hlt
+  intro z hz
+  have hn : ‖z‖ ≤ 1 := le_of_eq (by simpa using hz)
+  exact disk234446 (fun n _ => euler_growth hb n) hn (hs z hn)
+
+/-- Any finite set of nonzero real samples misses this perturbation. -/
+theorem finite_alias (s : Finset ℝ) (h : 0 ∉ s) :
+    let P := fun t : ℝ => ∏ x ∈ s, (t^2-x^2)
+    (∀ t ∈ s, P t = 0) ∧ P 0 ≠ 0 := by
+  dsimp only
+  constructor
+  · intro t ht
+    exact Finset.prod_eq_zero ht (by simp)
+  · apply Finset.prod_ne_zero_iff.mpr
+    intro x hx
+    have hn : x ≠ 0 := by rintro rfl; exact h hx
+    simp [hn]
+
+/-- Given a proved gap for nonzero values, a small interval forces zero. -/
+theorem gap_zero {A x e δ : ℝ} (enc : |x-A| ≤ e)
+    (sep : A ≠ 0 → δ ≤ |A|) (small : |x|+e < δ) : A = 0 := by
+  by_contra hn
+  have h := abs_sub x (x-A)
+  have h' := sep hn
+  rw [sub_sub_cancel] at h
+  linarith
+
+
 end TwoScales
 
 #print axioms TwoScales.doubling
@@ -670,3 +861,14 @@ end TwoScales
 #print axioms TwoScales.even_normalized
 #print axioms TwoScales.odd_normalized
 #print axioms TwoScales.analytic_fourth
+#print axioms TwoScales.sum_majorant
+#print axioms TwoScales.mellin_bound
+#print axioms TwoScales.shifted_mass
+#print axioms TwoScales.kernel_bound
+#print axioms TwoScales.conductor_disk
+#print axioms TwoScales.disk234446
+#print axioms TwoScales.disk5077
+#print axioms TwoScales.euler_growth
+#print axioms TwoScales.fourth234446
+#print axioms TwoScales.finite_alias
+#print axioms TwoScales.gap_zero
