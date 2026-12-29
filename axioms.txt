@@ -19,3 +19,8 @@
 'TwoScales.exclude_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoScales.best_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoScales.ratio_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.term_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.disk_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.parity_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.tiny_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.rank_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

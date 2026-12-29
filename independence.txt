@@ -1,0 +1,9 @@
+p=5 size=10 bits=[1, 0, 0]
+p=11 size=18 bits=[0, 0, 1]
+p=17 size=22 bits=[0, 1, 0]
+independent points: 3
+p=5 size=10 bits=[0, 1, 1, 0]
+p=11 size=18 bits=[0, 0, 1, 0]
+p=23 size=30 bits=[1, 0, 1, 0]
+p=73 size=82 bits=[0, 1, 1, 1]
+independent points: 4

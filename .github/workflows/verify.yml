@@ -30,3 +30,9 @@ jobs:
           gp -fq -s 128M symbols.gp > "$RUNNER_TEMP/symbols.txt"
           diff -u symbols.txt "$RUNNER_TEMP/symbols.txt"
           python intervals.py
+      - name: Verify reductions and higher-order enclosures
+        run: |
+          set -eo pipefail
+          gp -fq -s 128M independence.gp > "$RUNNER_TEMP/reductions.txt"
+          diff -u independence.txt "$RUNNER_TEMP/reductions.txt"
+          gp -fq -s 128M higher.gp | python higher.py

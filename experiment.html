@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When order two looks like four · BSD TwoScales</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.55 system-ui;color:#172e37;background:#f5f4ee;margin:0}main{max-width:850px;margin:auto;padding:5vw 4vw}h1{font:clamp(32px,5vw,54px)/1.1 Georgia;margin:.35em 0}small{color:#006e65;font-weight:700;letter-spacing:.12em}section{background:white;border:1px solid #dddcd5;padding:4%;border-radius:15px}label{display:block;margin:12px 0}input[type=range]{width:100%;accent-color:#006e65}output{float:right;font-variant-numeric:tabular-nums}svg{width:100%;height:auto}strong{color:#006e65}p{max-width:70ch}.numbers{display:flex;gap:12px;flex-wrap:wrap}.numbers div{flex:1;min-width:120px;background:#eff5f3;padding:12px;border-radius:8px}.numbers b{display:block;font-size:25px}button{font:inherit;border:1px solid #006e65;color:#006e65;background:white;border-radius:8px;padding:5px 13px;cursor:pointer}
+</style>
+<main><small>BSD TWO SCALES · MODEL EXPERIMENT</small>
+<h1>When order two looks like four</h1>
+<p>Sample <strong>F(t) = εt² + t⁴</strong> at h and 2h. A tiny positive ε makes the true order two. Can the measured ratio still look like 16?</p>
+<section>
+<label>Sample distance h <output id="distance"></output><input id="step" type="range" min="-12" max="-1" step=".05" value="-3"></label>
+<label>Quadratic coefficient ε <output id="weight"></output><input id="eps" type="range" min="-22" max="-2" step=".1" value="-14"></label>
+<label><input id="zero" type="checkbox"> Set ε exactly to zero</label>
+<div class="numbers" aria-live="polite"><div>True order<b id="order"></b></div><div>Ratio<b id="ratio"></b></div><div>log₂ ratio<b id="slope"></b></div></div>
+<svg viewBox="0 0 600 260" role="img" aria-label="Log base two of the doubling ratio against log base ten of sample distance. The dot marks the chosen sample."><g id="plot"></g></svg>
+<button id="reset">Reset example</button></section>
+<p id="meaning"></p>
+<p>The ratio equals 4(ε + 4h²)/(ε + h²). For positive ε the two terms balance at h = √ε. Reduce h past this point and watch the slope approach two. If ε is exactly zero the slope stays at four.</p>
+<p>This polynomial illustrates the ambiguity in finite measurements. It is a teaching example, separate from the elliptic-curve computations.</p></main>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+const p=+el('step').value,h=10**p,e=el('zero').checked?0:10**(+el('eps').value);
+el('eps').disabled=!e;
+const R=t=>4*(e+4*t*t)/(e+t*t), X=v=>50+(v+12)*47,Y=v=>210-(v-2)*88;
+for(const [id,value] of Object.entries({distance:h.toExponential(2),weight:e?e.toExponential(2):'0',ratio:R(h).toFixed(7),slope:Math.log2(R(h)).toFixed(7),order:e?2:4}))el(id).textContent=value;
+let s='';
+for(const n of [2,3,4])s+='<path stroke="#d2dcd9" d="M50 '+Y(n)+'H567"/><text x="25" y="'+(Y(n)+5)+'">'+n+'</text>';
+for(const n of [-12,-10,-8,-6,-4,-2])s+='<text text-anchor="middle" x="'+X(n)+'" y="232">'+n+'</text>';
+s+='<text x="50" y="18">log₂ ratio</text><text x="305" y="255" text-anchor="middle">log₁₀ h</text>';
+let pts=[];for(let i=0;i<=440;i++){let v=-12+i/40;pts.push(X(v)+','+Y(Math.log2(R(10**v))))}
+el('plot').innerHTML=s+'<polyline fill="none" stroke="#007a70" stroke-width="4" points="'+pts.join(' ')+'"/><circle fill="#bd502a" stroke="white" stroke-width="2" r="7" cx="'+X(p)+'" cy="'+Y(Math.log2(R(h)))+'"/>';
+el('meaning').textContent=e?'At this step the quartic term accounts for '+(100*h*h/(e+h*h)).toFixed(5)+'% of F(h). The quadratic term determines the order as h tends to zero.':'The quadratic term vanishes exactly. Every step gives the same ratio of 16.';
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);el('reset').onclick=()=>{el('zero').checked=false;el('step').value=-3;el('eps').value=-14;draw()};draw();
+</script></html>

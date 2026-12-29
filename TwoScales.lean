@@ -409,6 +409,59 @@ theorem ratio_enclosure {x y xl xu yl yu l u : ℝ} (hx : 0 < xl)
   exact ⟨(le_div_iff₀ hp).mpr ((mul_le_mul_of_nonneg_left xx.2 hl).trans (low.trans yy.1)),
     (div_le_iff₀ hp).mpr (yy.2.trans (high.trans (mul_le_mul_of_nonneg_left xx.1 hu)))⟩
 
+
+/-- Upper bound for both Mellin sums, given the elementary scalar
+kernel bound and a coefficient estimate. -/
+theorem term_majorant {a q : ℝ} {n : ℕ} {b u v : ℂ} (ha : 0 < a)
+    (hn : 0 < n) (hb : ‖b‖ ≤ (n:ℝ)^2)
+    (hu : ‖u‖ ≤ q^n * (1/(a*n)+1/(a*n)^2))
+    (hv : ‖v‖ ≤ q^n * (1/(a*n)+1/(a*n)^2)) :
+    ‖b*(u+v)‖ ≤ 2*q^n*((n:ℝ)/a + 1/a^2) := by
+  have np : 0 < (n:ℝ) := by positivity
+  rw [norm_mul]
+  calc
+    _ ≤ (n:ℝ)^2 * (q^n * (1/(a*n)+1/(a*n)^2) + q^n * (1/(a*n)+1/(a*n)^2)) :=
+      mul_le_mul hb ((norm_add_le u v).trans (add_le_add hu hv)) (norm_nonneg _) (by positivity)
+    _ = _ := by field_simp; ring
+
+/-- At q=1/(1+a), the geometric disk bound simplifies exactly. -/
+theorem disk_constant {a : ℝ} (ha : 0 < a) :
+    let q := 1/(1+a)
+    2*(q/((1-q)^2*a)+q/((1-q)*a^2)) = 2*(2+a)/a^3 := by
+  dsimp
+  rw [show 1-1/(1+a) = a/(1+a) by field_simp; ring]
+  field_simp
+  ring
+
+/-- Two-scale intervals for consecutive parity-compatible coefficients
+after factoring out the lowest permitted power of the argument. -/
+theorem parity_intervals {A D h u v p q : ℝ} (hh : 0 < h)
+    (hu : |u-(A+D*h^2)| ≤ p) (hv : |v-(A+D*(2*h)^2)| ≤ q) :
+    |(4*u-v)/3-A| ≤ (4*p+q)/3 ∧
+    |(v-u)/(3*h^2)-D| ≤ (p+q)/(3*h^2) := by
+  rw [abs_le] at hu hv
+  constructor
+  · rw [abs_le]
+    constructor <;> linarith
+  · rw [abs_le]
+    constructor <;> field_simp <;> linarith
+
+/-- A nonzero rescaled higher coefficient is compatible with a tiny,
+nonzero lower coefficient, even with the required parity. -/
+theorem tiny_term {h δ : ℝ} (hh : 0 < h) (hd : 0 < δ) (d : ℕ) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 < t → t ≤ 2*h →
+    |(ε*t^d+t^(d+2))-t^(d+2)| ≤ δ := by
+  refine ⟨δ/(2*h)^d, by positivity, ?_⟩
+  intro t ht hle
+  rw [add_sub_cancel_right, abs_of_pos (by positivity)]
+  exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht.le hle d)
+    (show 0 ≤ δ/(2*h)^d by positivity)).trans_eq (div_mul_cancel₀ _ (by positivity))
+
+theorem rank_sandwich {algebraic analytic lower : ℕ}
+    (points : lower ≤ algebraic) (external_bound : algebraic ≤ analytic)
+    (parity : analytic % 2 = lower % 2) (upper : analytic < lower + 2) :
+    algebraic = lower ∧ analytic = lower := by omega
+
 end TwoScales
 
 #print axioms TwoScales.doubling
@@ -433,3 +486,8 @@ end TwoScales
 #print axioms TwoScales.exclude_higher
 #print axioms TwoScales.best_spacing
 #print axioms TwoScales.ratio_enclosure
+#print axioms TwoScales.term_majorant
+#print axioms TwoScales.disk_constant
+#print axioms TwoScales.parity_intervals
+#print axioms TwoScales.tiny_term
+#print axioms TwoScales.rank_sandwich
