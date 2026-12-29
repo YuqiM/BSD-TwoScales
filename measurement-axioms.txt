@@ -1,0 +1,7 @@
+'TwoScales.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.identical_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.noise_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.noise_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScales.point_check' depends on axioms: [propext, Quot.sound]
+'TwoScales.five_count' depends on axioms: [propext]

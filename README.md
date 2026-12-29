@@ -1,8 +1,12 @@
 # BSD TwoScales
 
-**When doubling looks like sixteen** · JSP-000003 · Exposition · Edition 1.0 (RC1 media)
+**When doubling looks like sixteen** · JSP-000003 · Exposition · Edition 2.0
 
-[Read the illustrated essay](media/rc1/TwoScales-Essay-RC1.pdf) · [Watch the 2:51 film](media/rc1/TwoScales-Film.mp4) · [Read the transcript](media/TRANSCRIPT.md) · [Review the entry](SUBMISSION.md)
+[18-page illustrated essay](edition2/Essay.pdf) · [10:28 film](edition2/Film.mp4) · [Offline lab](edition2/Lab.html) · [Transcript](edition2/Transcript.md) · [English](edition2/Film.en.vtt) · [中文](edition2/Film.zh-CN.vtt)
+
+**Try this first.** Download Lab.html using the raw download button, then open the saved file locally. Click “Find the crossing” and remove the square. The ratio changes from ten to sixteen while the filtered value stays one. Pages 1–6 explain what the measurement misses. Pages 7–17 guide you through both directions of the OpenAI rank argument. Page 18 connects them to the experiment.
+
+[Edition guide and verification](edition2/README.md) · [MathDB #44](https://mathdb.com/p/m2cceec934a6#s44) · [Original edition](https://github.com/YuqiM/BSD-TwoScales/releases/tag/v1.0.0)
 
 Order of vanishing of an analytic function can be interpreted as a two-scale measurement problem. Our Lean development establishes the limit of the doubling ratio, a sharp deterministic error threshold of 3 − 2√2, and conditional finite-step and extrapolation guarantees. Five elliptic curves illustrate the idea numerically.
 
@@ -32,7 +36,7 @@ python examples.py
 python term_check.py
 ```
 
-The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The audit checks 73 base results, 23 interval entries, four integer point-count results, one precise rate bound and three parity results, for 104 total. The build regenerates the integer lists and rate witnesses in a temporary directory. See [the numerical proof](CERTIFICATION.md) for the remaining term hypotheses and the distinction between kernel and Arb checks.
+The verification script treats warnings as failures and checks each public theorem's axiom list. GitHub Actions is configured to run these checks on pushes and pull requests. The audit checks 73 base results, 23 interval entries, four integer point-count results, one precise rate bound three parity results and seven [measurement and arithmetic results](Measurement.lean), for 111 total. The build regenerates the integer lists and rate witnesses in a temporary directory. See [the numerical proof](CERTIFICATION.md) for the remaining term hypotheses and the distinction between kernel and Arb checks.
 
 ## Publication status
 
@@ -67,6 +71,6 @@ python higher.py < /tmp/bsd-higher.txt
 python fourth.py < /tmp/bsd-higher.txt
 ```
 
-## Illustrated exposition
+## Original short format
 
 See [the essay and film sources](media/README.md) and [video transcript](media/TRANSCRIPT.md). The exposition explicitly separates computations, formal implications and the external rank result.

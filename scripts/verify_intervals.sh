@@ -34,3 +34,5 @@ print("23 interval audit entries passed. EndpointChecks remain hypotheses.")
 PY
 lean -DwarningAsError=true Parity.lean | tee "$out/parity-audit.txt"
 diff -u parity-axioms.txt "$out/parity-audit.txt"
+lean -DwarningAsError=true Measurement.lean | tee "$out/measurement-audit.txt"
+diff -u measurement-axioms.txt "$out/measurement-audit.txt"

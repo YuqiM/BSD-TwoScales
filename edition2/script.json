@@ -1,0 +1,274 @@
+[
+ [
+  [
+   "Now turn the experiment around. Can two different signals give exactly the same answer?",
+   "把实验反过来想。两种不同的信号能给出完全相同的答案吗？"
+  ],
+  [
+   "Take a pure fourth power, and then add a tiny square to make a second signal.",
+   "先取一个纯四次函数，再加上一个极小的二次项作为第二个信号。"
+  ],
+  [
+   "Our three readings come from equally spaced positions, one step, two steps, and three.",
+   "我们在一步、两步和三步这三个等间距的位置取样。"
+  ],
+  [
+   "For the square, the weighted contributions are five, minus thirty two, and twenty seven.",
+   "对二次项，加权后的三个系数是五、负三十二和二十七。"
+  ],
+  [
+   "They add to zero. The square disappears, whatever its size.",
+   "相加为零。无论二次项有多大，它都会消失。"
+  ],
+  [
+   "The fourth power survives. Divide by its scale, and both instruments read exactly one.",
+   "四次项保留下来。除以相应的尺度因子，两个读数都恰好等于一。"
+  ],
+  [
+   "Even a perfect instrument can miss something that its design deliberately cancels.",
+   "即使仪器完美无误，也看不到设计中主动抵消的信号。"
+  ],
+  [
+   "So keep two questions separate. Is the fourth coefficient present? And does it come first?",
+   "要分清两件事。四次项是否非零？它是否是第一个非零项？"
+  ]
+ ],
+ [
+  [
+   "Now imagine that each reading can be wrong by the same tiny absolute amount.",
+   "现在假设每次读数的绝对误差都不超过同一个微小的数。"
+  ],
+  [
+   "A positive error in the middle reading pushes the answer down. Let's reverse that error.",
+   "中间读数若偏高，结果就会偏低。把这个误差反过来。"
+  ],
+  [
+   "Push the other two readings up. Now all three errors pull in the same direction.",
+   "让另外两个读数偏高。现在三个误差的影响方向一致。"
+  ],
+  [
+   "The absolute weights add up to sixteen. And the denominator contains the fourth power of the step.",
+   "权重绝对值之和是十六。分母里还有步长的四次方。"
+  ],
+  [
+   "Halving the step makes that worst case error sixteen times as large.",
+   "把步长减半，最坏情况下的误差就会变成原来的十六倍。"
+  ],
+  [
+   "Yet a sixth power left over from the expansion contributes only a quarter as much.",
+   "然而展开式中六次项的影响却只剩原来的四分之一。"
+  ],
+  [
+   "This is the tradeoff. Move in to suppress higher powers, and you amplify noise.",
+   "这就是取舍。靠近中心可以压低高次项，却放大了噪声。"
+  ],
+  [
+   "In the lab you can move the step yourself. Try to find the quietest region.",
+   "在实验室里，你可以自己改变步长，试着找出总误差最小的区域。"
+  ]
+ ],
+ [
+  [
+   "So where does arithmetic get the information that our instrument throws away? Start with a prime.",
+   "算术如何获得仪器丢掉的信息？先从一个素数开始。"
+  ],
+  [
+   "We found ten points at five, including the point at infinity. Six would have been the baseline.",
+   "模五时连同无穷远点共有十个点，基准数是六。"
+  ],
+  [
+   "Now imagine a larger field with twenty five elements. Raise each coordinate to the fifth power.",
+   "现在考虑有二十五个元素的域。把每个坐标提升到五次方。"
+  ],
+  [
+   "The points that stay put are exactly the ones already defined over the field of five elements.",
+   "保持不动的点，恰好是原来就定义在五元域上的点。"
+  ],
+  [
+   "Draw the graph of this operation against the diagonal. A meeting means a fixed point.",
+   "将这个映射的图像和对角线画在一起。交点代表不动点。"
+  ],
+  [
+   "Repeat the operation twice. Now every point over the field of twenty five elements stays put.",
+   "连续做两次后，二十五元域上的每个点都保持不动。"
+  ],
+  [
+   "For this curve there are twenty such points. The change from the baseline even switches sign.",
+   "这条曲线有二十个这样的点，相对基准的偏差甚至改变了符号。"
+  ],
+  [
+   "The same counts appear in a second place. Let's find them inside the analytic function.",
+   "在另一个地方也能看到这些计数。让我们在解析函数里找到它们。"
+  ]
+ ],
+ [
+  [
+   "If a function contains four copies of a factor, its logarithmic derivative remembers the four.",
+   "如果一个函数含有四个相同的因子，它的对数导数就会记住这个四。"
+  ],
+  [
+   "Divide the derivative by the function. Each copy contributes a simple fraction with the same denominator.",
+   "用导数除以原函数，每个因子都贡献一个分母相同的简单分式。"
+  ],
+  [
+   "At the center, the coefficient of that fraction tells us the order of the zero.",
+   "在中心，这个分式前面的系数给出了零点的阶数。"
+  ],
+  [
+   "Far to the right, the very same operation turns the product over primes into a sum.",
+   "在足够靠右的区域，同一操作把关于素数的乘积变成和。"
+  ],
+  [
+   "At five, the first two contributions carry the numbers four and minus six, times the logarithm of five.",
+   "在素数五处，前两项的系数分别是四和负六，再乘以五的自然对数。"
+  ],
+  [
+   "We cannot simply plug the central value into that series. Its convergence there is a separate question.",
+   "不能把中心直接代入这个级数。它在那里是否收敛是另一个问题。"
+  ],
+  [
+   "The manuscript uses a weighted average and controls the error as the range of primes grows.",
+   "论文采用加权平均，并在素数范围扩大时控制误差。"
+  ],
+  [
+   "Now we have a way to read the order. How can rational points constrain that average?",
+   "现在我们有了读取阶数的方法。有理点怎样限制这个平均值呢？"
+  ]
+ ],
+ [
+  [
+   "A small example explains the idea of a saving. Take a straight line with two unknown coefficients.",
+   "用一个小例子理解约束的重合。考虑一条有两个未知系数的直线。"
+  ],
+  [
+   "Require its value to vanish at zero. That sets the constant to zero.",
+   "要求函数在零处取零值。这就固定了常数项。"
+  ],
+  [
+   "Require it to vanish at five as well. Over the rationals, only the zero function survives.",
+   "再要求它在五处为零。在有理数域上只剩下零函数。"
+  ],
+  [
+   "But reduce both conditions modulo five. Suddenly the second test just repeats the first.",
+   "把条件都模五，第二个检验突然变成第一个检验的重复。"
+  ],
+  [
+   "The slope is free again. One constraint has been saved at this particular prime.",
+   "斜率又可以自由选择了。在这个素数处少了一个约束。"
+  ],
+  [
+   "The proof works with spaces of sections, a geometric version of functions with prescribed behavior.",
+   "证明用到截面空间，可以把截面想成满足特定条件的几何版函数。"
+  ],
+  [
+   "As we demand more vanishing, the spaces nest inside each other like a stack of smaller boxes.",
+   "随着消失阶数要求增加，空间逐层嵌套，如同一组越来越小的盒子。"
+  ],
+  [
+   "Move the conditions using rational points, and compare how much those spaces overlap.",
+   "用有理点平移条件，再比较这些空间重叠了多少。"
+  ]
+ ],
+ [
+  [
+   "There are two ways to account for the same change. Picture a ledger with rows and columns.",
+   "同一个变化可以用两种方式核算。想象一张有行和列的账表。"
+  ],
+  [
+   "Each independent direction has a length measured by a quadratic function called the canonical height.",
+   "典范高度是一个二次型，它给出了每个独立方向的长度平方。"
+  ],
+  [
+   "Choose perpendicular unit directions. The proof approximates them before taking a limit.",
+   "选取相互垂直的单位方向。证明先做近似，再取极限。"
+  ],
+  [
+   "Reading across the ledger gives a lower bound of two units per independent direction.",
+   "按行计算，每个独立方向给出至少两个单位的贡献。"
+  ],
+  [
+   "Reading down gives an upper bound of one per direction, plus a correction from coincident conditions.",
+   "按列计算，上界是每个方向一个单位，再加上条件重合产生的修正。"
+  ],
+  [
+   "Four directions require at least eight units. So the correction must supply at least four, in the limit.",
+   "四个方向至少需要八个单位。因此在极限下，修正至少贡献四个单位。"
+  ],
+  [
+   "The difficult step is showing that the average correction approaches the analytic order.",
+   "难点是证明平均修正趋近解析阶数。"
+  ],
+  [
+   "That is how points force zeros. Now forget those points. Could the zeros bring them back?",
+   "这就是有理点如何迫使函数消失。现在忘掉这些点。能从零点找回它们吗？"
+  ]
+ ],
+ [
+  [
+   "Start with two spaces of independent choices. Three choices in one and five in the other give fifteen pairs.",
+   "从两个独立选择空间开始。三个选择与五个选择组成十五对。"
+  ],
+  [
+   "Now couple the two variables. The proof counts how much freedom is lost.",
+   "现在把两个变量联系起来。证明计算因此损失了多少自由度。"
+  ],
+  [
+   "Here is a scaled example from the limiting formula. Take analytic order two and coupling strength one.",
+   "用极限公式做一个归一化的例子。取解析阶数二，耦合强度一。"
+  ],
+  [
+   "The loss is two times one squared. Thirteen units of freedom remain.",
+   "损失是二乘以一的平方。剩下十三个单位的自由度。"
+  ],
+  [
+   "Why does a square matter? Because squared lengths can tell us angles.",
+   "平方为什么重要？因为长度平方可以告诉我们角度。"
+  ],
+  [
+   "Measure two vectors separately, and then measure their sum. Subtract the two individual squares.",
+   "先分别测量两个向量，再测量它们的和。从和的长度平方中减去各自的长度平方。"
+  ],
+  [
+   "What remains is twice their inner product. Zero means the two nonzero vectors are perpendicular.",
+   "剩下的是两倍的内积。结果为零时，这两个非零向量就互相垂直。"
+  ],
+  [
+   "By varying pairs of conditions, the authors recover a whole table of inner products.",
+   "通过同时改变成对条件，作者恢复出一整张内积表。"
+  ]
+ ],
+ [
+  [
+   "There is a trap here. Each of these two matrices has rank one. Their average has rank two.",
+   "这里有一个陷阱。这两个矩阵的秩都是一，但平均矩阵的秩是二。"
+  ],
+  [
+   "So a full rank average can be misleading. The proof also controls fluctuations using a second moment.",
+   "因此满秩的平均矩阵可能误导人。证明还用二阶矩控制波动。"
+  ],
+  [
+   "That supplies directions of translation. Turning each direction into a rational point takes another argument.",
+   "这样得到了平移方向。把方向变成有理点还需要另一段论证。"
+  ],
+  [
+   "Tests at many primes would force a quantity called a slope past its upper bound unless a kernel appears.",
+   "除非出现非零核，否则许多素数处的检验会迫使一个称为斜率的量超过上界。"
+  ],
+  [
+   "The kernel singles out a point. Counting ideals then rules out coordinates of degree greater than one.",
+   "由核确定一个点。再通过计算理想数量排除次数大于一的坐标。"
+  ],
+  [
+   "Finally, perpendicular directions make a nontrivial relation too costly. The recovered points are independent.",
+   "最后，正交方向使非平凡关系的代价过高。找回的点相互独立。"
+  ],
+  [
+   "That completes the picture. Our experiment isolates a coefficient. Arithmetic tells us why it comes first.",
+   "现在图景完整了。实验分离出系数，算术说明它为何是首个非零系数。"
+  ],
+  [
+   "When you see sixteen, ask which terms your instrument was designed to ignore.",
+   "当你看到十六时，问一问你的仪器在设计时忽略了哪些项。"
+  ]
+ ]
+]

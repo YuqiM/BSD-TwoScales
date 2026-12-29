@@ -1,5 +1,11 @@
 # JSP-000003 · Exposition review record
 
+## Edition 2.0
+
+The [new materials](edition2/README.md) extend the [original MathDB entry](https://mathdb.com/p/m2cceec934a6#s44) under Exposition. The new essay develops both directions of the external rank proof. The extended film, bilingual caption files, offline lab and seven additional Lean results accompany the essay. This release is separate from the original publication date and makes no priority claim. Only a public candidate listing starts a prize review period.
+
+## Edition 1.0 archive
+
 Yuqi Meng authorized public release and MathDB submission on 29 December 2026.
 The fixed edition retains the original RC1 identifiers in the media and their
 [checksums](media/rc1/SHA256SUMS). The edition date is distinct from the actual

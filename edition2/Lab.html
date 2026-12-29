@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two scales • An experiment in analytic rank</title>
+<style>
+*{box-sizing:border-box}body{--sea:#006661;--rust:#ad400e;margin:0;background:#faf9f3;color:#162c3c;font:17px/1.55 system-ui,sans-serif}main,header div{max-width:900px;margin:auto;padding:36px 5%}header{background:#12283b;color:#fffcf2}header small{color:#75e7cf}small{letter-spacing:.15em;font-size:.75em;font-weight:700;color:var(--sea)}h1,h2{font:normal clamp(34px,5vw,55px)/1.1 Georgia,serif;margin:15px 0}h2{font-size:clamp(29px,4vw,40px)}p{max-width:70ch}section{margin-bottom:45px;border-bottom:1px solid #abc5c0;padding-bottom:32px}label{display:block;margin:12px 0;cursor:pointer}input{accent-color:var(--sea);vertical-align:middle}input[type=range]{width:100%;display:block;margin:12px 0 18px}input[type=checkbox]{width:19px;height:19px;margin-right:7px}output{display:block;color:var(--sea);font-weight:650;font-variant-numeric:tabular-nums}b{color:var(--rust)}button,select{border:1px solid var(--sea);border-radius:5px;padding:8px 14px;background:transparent;font:inherit;color:var(--sea);cursor:pointer}button:hover,button:focus{background:var(--sea);color:white}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #bdcecc;padding:5px}th{color:var(--sea)}.flex{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.math{font:23px Georgia;color:var(--sea)}svg{width:100%;display:block}summary{cursor:pointer;color:var(--sea);margin-top:14px}footer{font-size:14px}a{color:var(--sea)}@media(max-width:620px){.flex{grid-template-columns:1fr;gap:6px}table{font-size:15px}main{padding:20px 5%}}
+</style>
+<header><div><small>BSD &nbsp; / &nbsp; TWO SCALES &nbsp; + &nbsp; LAB 02</small><h1>When doubling looks like sixteen</h1><p>Can you hide a square from a perfect instrument? Try it, then put the missing information back with four rational points.</p></div></header>
+<main><section><small>01 &nbsp; / &nbsp; THE BLIND SPOT</small><h2>Zoom in until the square wins</h2><p class="math">f(t) = t⁴ + εt²</p>
+<label>Hidden square &nbsp; ε = <b id="eps"></b><input id="square" type="range" min="-18" max="-4" value="-14"></label>
+<label><input type="checkbox" id="none">Remove the square entirely</label>
+<label>Step &nbsp; h = <b id="step"></b><input id="h" type="range" min="-11" max="-1" step=".05" value="-5"></label>
+<svg id="plot" viewBox="0 0 640 200" role="img" aria-label="The doubling ratio as the distance shrinks from ten to the minus one to ten to the minus eleven"></svg>
+<output id="ratio"></output><p>Orange shows f(2h) / f(h). The dashed reference is a pure fourth power. At h² = ε &gt; 0 the ratio is ten.</p>
+<button id="meet">Find the crossing</button>
+<h2>Change the weights</h2><p>Alter the middle weight to see which powers leak through. Each row below uses readings of a single power at h, 2h and 3h, in units of that power of h.</p>
+<label>Weights &nbsp; 5, <b id="wt"></b>, 3<input id="w" type="range" min="-10" max="-6" step="1" value="-8"></label>
+<table><thead><tr><th>Power</th><th>First</th><th>Middle</th><th>Last</th><th>Total</th></tr></thead><tbody id="terms"></tbody></table>
+<p>Divide the weighted sum by 120h⁴. The readout below collects powers first to avoid subtracting nearly equal numbers.</p><output id="read"></output><button id="reset">Restore cancellation</button></section>
+<section><small>02 &nbsp; / &nbsp; ERROR BUDGET</small><h2>Find the quietest step</h2>
+<p>Separate model with sixth coefficient of magnitude one and no higher powers. Each reading can err by e. The signs +, −, + attain the largest upward change. Weights here stay fixed at 5, −8, 3.</p>
+<label>Absolute error &nbsp; e = <b id="err"></b><input id="error" type="range" min="-24" max="-6" value="-14"></label>
+<label>Trial step &nbsp; h = <b id="hh"></b><input id="trial" type="range" min="-6" max="0" step="any" value="-3"></label>
+<output id="budget"></output><p><button id="best">Set optimal step</button> <button id="half">Halve the step</button></p>
+<details><summary>Why is this the minimum?</summary><p>The total bound is 14h² + 2e/(15h⁴). At u = (2e/105)^(1/6) the difference between the bound at h and the bound at u factors as 7(h−u)²(h+u)²(2h²+u²)/h⁴. See Measurement.lean. This polynomial model illustrates the tradeoff. It does not certify a curve.</p></details></section>
+<section><small>03 &nbsp; / &nbsp; ARITHMETIC</small><h2>Count first, then test a relation</h2><p class="math">y² + xy = x³ − x² − 79x + 289</p>
+<div class="flex"><svg id="dots" viewBox="0 0 300 300" role="img" aria-label="Affine residue pairs on the curve"></svg>
+<div><label>Good prime <select id="prime"><option>3</option><option selected>5</option><option>11</option><option>23</option><option>73</option></select></label><p>Horizontal x, vertical y, starting at zero in the lower left. Add the point at infinity.</p><output id="count"></output></div></div>
+<p>Test a hypothetical integer relation between P₁ = (−10,7), P₂ = (−9,19), P₃ = (−8,23) and P₄ = (0,17). Tick the coefficients you think can be odd. The lab enumerates solutions at each prime and uses the group law to compute the entries.</p>
+<div id="bits"></div><table><thead><tr><th>Prime</th><th>#E</th><th>P₁</th><th>P₂</th><th>P₃</th><th>P₄</th><th>Sum</th></tr></thead><tbody id="rows"></tbody></table><p><output id="test"></output></p>
+<details><summary>Why does this prove independence?</summary><p>At these four primes multiply by half the group order, an odd integer. The image lies in the two-element subgroup. Any relation must have zero sum in every row. At 3 there are seven points and reduction is injective on rational two-torsion, so halving the coefficients preserves a relation. Iterate to rule out every nonzero relation. This uses good reduction and standard group facts. Parity.lean formalizes the descent given the input maps and hypotheses.</p></details></section>
+<section><small>04 &nbsp; / &nbsp; THE MISSING INFORMATION</small><h2>Take one premise away</h2><p>What can these inputs alone establish? Here r is the rational rank and m is the analytic order. This panel reports logical implications independently of your slider settings.</p>
+<label><input id="points" type="checkbox" checked>Four independent rational points</label>
+<label><input id="external" type="checkbox" checked>External points-to-vanishing theorem, r ≤ m</label>
+<label><input id="coeff" type="checkbox" checked>Nonzero fourth coefficient, using the external inputs on page 6</label>
+<output id="conclusion"></output><p>For the opposite direction, m ≤ r, start at page 13 of the essay. That direction is unnecessary in this example.</p></section>
+<footer>Yuqi Meng · Edition 2.0 · AI-assisted exposition, code and illustrations. Offline JavaScript. Arithmetic on small residues is exact. Model readouts use floating point. No analytics or network requests. See Essay.pdf and CERTIFICATION.md for the external inputs.</footer></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),val=id=>+el(id).value,on=id=>el(id).checked,show=(id,s)=>el(id).textContent=s,fmt=n=>Number(n.toPrecision(6)).toString(),pow=id=>10**val(id);
+function measure(){
+ const e=on('none')?0:pow('square'),h=pow('h'),w=val('w'),r=x=>4+12*x*x/(x*x+e),Y=t=>164-10*(t-4),X=t=>44+57*(-t-1);
+ show('eps',fmt(e));show('step',fmt(h));show('wt',w);el('meet').disabled=!e;
+ el('plot').innerHTML=[4,10,16].map(i=>'<text x="4" y="'+(Y(i)+5)+'">'+i+'</text><path stroke="#97b6b2" stroke-dasharray="6 4" d="M44 '+Y(i)+'h570"/>').join('')+'<text x="44" y="191">10⁻¹</text><text x="270" y="191">closer to zero →</text><text x="562" y="191">10⁻¹¹</text><polyline fill="none" stroke="#ad400e" stroke-width="3" points="'+Array.from({length:401},(_,i)=>(44+i*570/400)+','+Y(r(10**(-1-i/40)))).join(' ')+'"/><circle cx="'+X(val('h'))+'" cy="'+Y(r(h))+'" fill="#006661" r="7"/>';
+ show('ratio','Ratio '+Number(r(h).toPrecision(12))+'  •  true order '+(e?2:4));
+ let rows=[0,2,4,6].map(k=>[k,5,w*2**k,3*3**k,5+w*2**k+3*3**k]);table('terms',rows);
+ show('read','Filtered value '+fmt((rows[2][4]+e*rows[1][4]/h**2)/120)+(w===-8?'  •  same for both orders':'  •  cancellation lost'));
+ const a=pow('error'),s=pow('trial'),bias=14*s*s,noise=2*a/(15*s**4);
+ show('err',fmt(a));show('hh',fmt(s));show('budget','Bias '+fmt(bias)+'  +  noise radius '+fmt(noise)+'  =  '+fmt(bias+noise));el('half').disabled=val('trial')< -6+Math.log10(2);
+}
+function table(id,rs){el(id).innerHTML=rs.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+function group(p){
+ const m=x=>((x%p)+p)%p,points=[];
+ for(let x=0;x<p;x++)for(let y=0;y<p;y++)if(!m(y*y+x*y-x*x*x+x*x+79*x-289))points.push([x,y]);
+ function add(P,Q){
+ if(!P)return Q;if(!Q)return P;
+ const [x,y]=P,[a,b]=Q;
+ if(x===a&&!m(y+b+x))return null;
+ let den=m(x===a?2*y+x:a-x),num=m(x===a?3*x*x-2*x-79-y:b-y);
+ if(!den)throw Error('bad denominator');
+ let l=0;while(l<p&&m(l*den)!==num)l++;if(l===p)throw Error('division failed');
+ let t=m(l*l+l+1-x-a);return [t,m(-(l+1)*t-y+l*x)]}
+ let n=points.length+1,bits=n%2?[]:[[-10,7],[-9,19],[-8,23],[0,17]].map(pair=>{
+ let P=pair.map(m),S=null;for(let i=0;i<n/2;i++)S=add(S,P);if(add(S,S))throw Error('torsion test');return S?1:0});
+ return {points,n,bits}
+}
+const groups={};for(let p of [3,5,11,23,73])groups[p]=group(p);
+function plot(){
+ let p=val('prime'),{points,n}=groups[p],d=270/p,a=p+1-n;
+ el('dots').innerHTML='<path stroke="#789" fill="none" d="M14 15V286H285"/>'+points.map(([x,y])=>'<circle cx="'+(15+d*(x+.5))+'" cy="'+(285-d*(y+.5))+'" r="'+Math.min(9,d*.44)+'" fill="#006661"><title>('+x+', '+y+')</title></circle>').join('');
+ show('count',n+' points including infinity. Trace '+a+'. Over the field of '+p*p+' elements, the trace recurrence gives '+(p*p+1-a*a+2*p)+' points.')
+}
+el('bits').innerHTML=[1,2,3,4].map(i=>'<label style="display:inline-block;margin-right:15px"><input type="checkbox" id="b'+i+'" '+(i===3?'checked':'')+'>P'+i+'</label>').join('');
+function parity(){let failed=[];table('rows',[5,11,23,73].map(p=>{let {bits,n}=groups[p],s=bits.reduce((a,v,i)=>a+v*on('b'+(i+1)),0)%2;if(s)failed.push(p);return [p,n,...bits,s]}));show('test',failed.length?'Impossible. Odd row sum at '+failed.join(', ')+'.':'All coefficients even. Now halve the relation and repeat.')}
+function infer(){const a=on('points'),b=on('external'),c=on('coeff');show('conclusion',a&&b&&c?'4 ≤ r ≤ m ≤ 4. Both ranks are four. Doubling tends to sixteen.':[a?'r ≥ 4':'',b?'r ≤ m':'',c?'m ≤ 4':'',a&&b?'m ≥ 4':'',b&&c?'r ≤ 4':'','The displayed inputs do not force order four.'].filter(Boolean).join('  ·  '))}
+function update(){measure();parity();infer();plot()}
+document.addEventListener('input',update);
+for(const [id,k,fn] of [['reset','w',()=>-8],['meet','h',()=>val('square')/2],['best','trial',()=>Math.log10(2*pow('error')/105)/6],['half','trial',()=>val('trial')-Math.log10(2)]])el(id).onclick=()=>{el(k).value=fn();update()};
+update()
+</script></html>
